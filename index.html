@@ -120,6 +120,21 @@
     .view.active { display: block; }
     .view-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
     .view-toolbar h2 { font-size: 24px; }
+    .admin-login-toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .admin-menu { position: relative; }
+    .admin-menu summary { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #cbd7e0; border-radius: 7px; color: var(--navy); background: white; font-size: 23px; line-height: 1; cursor: pointer; list-style: none; }
+    .admin-menu summary::-webkit-details-marker { display: none; }
+    .admin-menu[open] summary { border-color: var(--blue); }
+    .admin-menu-list { position: absolute; z-index: 6; top: calc(100% + 6px); right: 0; width: 190px; padding: 5px; border: 1px solid var(--line); border-radius: 9px; background: white; box-shadow: 0 10px 24px rgba(16,43,70,.15); }
+    .admin-menu-list button { width: 100%; padding: 10px; border: 0; border-radius: 6px; color: var(--ink); background: transparent; font-size: 12px; text-align: left; }
+    .admin-menu-list button:hover { color: var(--navy); background: var(--wash); }
+    .story-card { max-width: 760px; margin: auto; }
+    .story-card p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .story-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .story-highlight { padding: 15px; border: 1px solid var(--line); border-radius: 9px; background: #f8fafb; }
+    .story-highlight strong { display: block; color: var(--navy); font-size: 12px; }
+    .story-highlight span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .result-winner { display: inline-block; margin-left: 6px; padding: 3px 6px; border-radius: 10px; color: #17684f; background: #e4f5ee; font-size: 8px; font-weight: 800; vertical-align: 1px; }
     .panel { padding: 20px; margin-bottom: 16px; }
     .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .panel-title h3 { margin: 0; color: var(--navy); font-size: 15px; }
@@ -218,6 +233,7 @@
       .rename-form { grid-template-columns: 1fr; }
       .view-toolbar { align-items: flex-start; }
       .footer-inner { flex-direction: column; }
+      .story-highlights { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
       #homeView .portal-card { padding: 17px; }
@@ -280,7 +296,20 @@
     </section>
 
     <section class="view" id="adminLoginView">
-      <div class="view-toolbar"><div><h2 id="adminLoginTitle">Administrator sign in</h2><p class="subtle" id="adminLoginDescription">Restricted access for election administrators.</p></div><button class="btn btn-outline btn-small" data-home>Back</button></div>
+      <div class="view-toolbar">
+        <div><h2 id="adminLoginTitle">Administrator sign in</h2><p class="subtle" id="adminLoginDescription">Restricted access for election administrators.</p></div>
+        <div class="admin-login-toolbar-actions">
+          <details class="admin-menu">
+            <summary aria-label="More administrator options" title="More options">⋮</summary>
+            <div class="admin-menu-list">
+              <button type="button" data-admin-feature="results">Election results</button>
+              <button type="button" data-admin-feature="chat">Reply to students</button>
+              <button type="button" data-admin-feature="story">Our Story</button>
+            </div>
+          </details>
+          <button class="btn btn-outline btn-small" data-home>Back</button>
+        </div>
+      </div>
       <div class="portal-card" style="max-width:470px;margin:auto">
         <form id="adminLoginForm">
           <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
@@ -288,6 +317,19 @@
         </form>
         <p class="fine-print" id="adminLoginNote"></p>
       </div>
+    </section>
+
+    <section class="view" id="storyView">
+      <div class="view-toolbar"><div><h2>Our Story</h2><p class="subtle">Economics Department · Students' Association</p></div><button class="btn btn-outline btn-small" data-home>Back to portal</button></div>
+      <article class="portal-card story-card">
+        <h2>A better way to take part</h2>
+        <p>This portal is designed to give Economics Department students a clear, organized place to take part in student elections. Students can review the ballot and choose representatives, while election administrators manage candidates, voting, and results.</p>
+        <div class="story-highlights">
+          <div class="story-highlight"><strong>Student participation</strong><span>Make it easier for eligible students to access the ballot and take part.</span></div>
+          <div class="story-highlight"><strong>Clear process</strong><span>Keep election information and administration tools together in one portal.</span></div>
+          <div class="story-highlight"><strong>Support</strong><span>Give students a way to ask for help with login or voting issues.</span></div>
+        </div>
+      </article>
     </section>
 
     <section class="view" id="adminView">
@@ -352,11 +394,11 @@
             <button class="btn btn-primary wide" id="saveCandidateRegistry" type="button" style="margin-top:12px">Save all candidates</button>
             <p class="save-state" id="candidateSaveState">All saved candidates remain after refresh.</p>
           </section>
-          <section class="panel">
-            <div class="panel-title"><div><h3>Live results</h3><p>Vote totals by candidate. Visible only to the administrator.</p></div></div>
+          <section class="panel" id="resultsPanel">
+            <div class="panel-title"><div><h3>Election results</h3><p>Vote totals and winning candidate for each position. Visible only to the administrator.</p></div></div>
             <div id="results"></div>
           </section>
-          <section class="panel">
+          <section class="panel" id="chatPanelAdmin">
             <div class="panel-title"><div><h3>Student live chat</h3><p id="chatThreadCount">No active conversations</p></div></div>
             <div class="chat-inbox" id="chatInbox"></div>
             <div class="chat-admin-log" id="chatAdminLog"></div>
@@ -417,6 +459,7 @@
     let adminAuthenticated = false;
     let currentMatric = "";
     let activeChatThread = "";
+    let pendingAdminFeature = "";
     let toastTimer;
 
     function loadData() {
@@ -623,10 +666,18 @@
       results.innerHTML = data.positions.map(position => {
         const candidates = data.candidates.filter(candidate => candidate.positionId === position.id);
         const total = candidates.reduce((sum, candidate) => sum + tally(candidate.id), 0);
-        return `<div style="padding:7px 0 13px"><strong style="font-size:12px;color:var(--navy)">${escapeHtml(position.name)}</strong>${candidates.length ? candidates.map(candidate => {
+        const highestVotes = Math.max(0, ...candidates.map(candidate => tally(candidate.id)));
+        const leaders = candidates.filter(candidate => highestVotes > 0 && tally(candidate.id) === highestVotes);
+        const leadLabel = data.electionOpen ? "Current leader" : (leaders.length > 1 ? "Tie" : "Winner");
+        const outcome = leaders.length
+          ? `${leadLabel}: ${leaders.map(candidate => escapeHtml(candidate.name)).join(", ")}`
+          : "No votes recorded for this position yet.";
+        return `<div style="padding:7px 0 13px"><strong style="font-size:12px;color:var(--navy)">${escapeHtml(position.name)}</strong><p class="subtle">${outcome}</p>${candidates.length ? candidates.map(candidate => {
           const votes = tally(candidate.id);
           const percent = total ? Math.round((votes / total) * 100) : 0;
-          return `<div class="result-row"><span class="result-label" title="${escapeHtml(candidate.name)}">${escapeHtml(candidate.name)}</span><div class="bar-track"><div class="bar" style="width:${percent}%"></div></div><span class="result-count">${votes}</span></div>`;
+          const isLeader = highestVotes > 0 && votes === highestVotes;
+          const resultBadge = isLeader && !data.electionOpen ? (leaders.length > 1 ? "TIED" : "WINNER") : "";
+          return `<div class="result-row"><span class="result-label" title="${escapeHtml(candidate.name)}">${escapeHtml(candidate.name)}${resultBadge ? `<span class="result-winner">${resultBadge}</span>` : ""}</span><div class="bar-track"><div class="bar" style="width:${percent}%"></div></div><span class="result-count">${votes}</span></div>`;
         }).join("") : `<div class="empty" style="margin-top:8px">No candidates for this position.</div>`}<div class="subtle">Position votes: ${total}</div></div>`;
       }).join("");
     }
@@ -694,6 +745,24 @@
         ? "Use at least 10 characters. This password is stored as a browser-side hash and is not secure for a real election."
         : "Forgotten passwords cannot be recovered; resetting demo data will clear the local election and password.";
     }
+    function openAdminFeature(feature) {
+      document.querySelector(".admin-menu").open = false;
+      if (feature === "story") {
+        pendingAdminFeature = "";
+        showView("storyView");
+        return;
+      }
+      if (feature === "results" && data.electionOpen) {
+        return notify("Final results are available after the administrator stops the election.");
+      }
+      if (feature === "results" && !data.ballots.length) {
+        return notify("There are no submitted ballots to show results for yet.");
+      }
+      pendingAdminFeature = feature;
+      updateAdminLogin();
+      showView("adminLoginView");
+      document.getElementById("adminPassword").focus();
+    }
     async function readImage(file, maxWidth = 1000) {
       if (!file || !file.type.startsWith("image/")) throw new Error("Please choose an image file.");
       if (file.size > 3 * 1024 * 1024) throw new Error("Image must be 3 MB or smaller.");
@@ -743,8 +812,12 @@
       notify("Ballot submitted on this device. Thank you for voting.");
     });
     document.getElementById("adminEntry").addEventListener("click", () => {
+      pendingAdminFeature = "";
       updateAdminLogin(); showView("adminLoginView");
     });
+    document.querySelectorAll("[data-admin-feature]").forEach(button => button.addEventListener("click", () => {
+      openAdminFeature(button.dataset.adminFeature);
+    }));
     document.getElementById("chatLauncher").addEventListener("click", () => {
       document.getElementById("chatPanel").hidden = false;
       if (currentMatric) document.getElementById("chatIdentity").value = currentMatric;
@@ -793,12 +866,22 @@
       }
       adminAuthenticated = true;
       document.getElementById("adminPassword").value = "";
-      render(); showView("adminView");
+      render();
+      const requestedFeature = pendingAdminFeature;
+      pendingAdminFeature = "";
+      showView("adminView");
+      if (requestedFeature) {
+        const targetId = requestedFeature === "results" ? "resultsPanel" : "chatPanelAdmin";
+        window.setTimeout(() => document.getElementById(targetId).scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+      }
     });
     document.getElementById("adminLogout").addEventListener("click", () => {
       adminAuthenticated = false; showView("homeView");
     });
-    document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => showView("homeView")));
+    document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => {
+      pendingAdminFeature = "";
+      showView("homeView");
+    }));
     document.getElementById("candidateForm").addEventListener("submit", async event => {
       event.preventDefault();
       if (!adminAuthenticated || data.electionOpen || data.ballots.length) return notify("Candidate records cannot be changed while voting is open or after a ballot is recorded.");
