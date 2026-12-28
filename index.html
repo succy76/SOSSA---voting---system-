@@ -298,17 +298,7 @@
     <section class="view" id="adminLoginView">
       <div class="view-toolbar">
         <div><h2 id="adminLoginTitle">Administrator sign in</h2><p class="subtle" id="adminLoginDescription">Restricted access for election administrators.</p></div>
-        <div class="admin-login-toolbar-actions">
-          <details class="admin-menu">
-            <summary aria-label="More administrator options" title="More options">⋮</summary>
-            <div class="admin-menu-list">
-              <button type="button" data-admin-feature="results">Election results</button>
-              <button type="button" data-admin-feature="chat">Reply to students</button>
-              <button type="button" data-admin-feature="story">Our Story</button>
-            </div>
-          </details>
-          <button class="btn btn-outline btn-small" data-home>Back</button>
-        </div>
+        <button class="btn btn-outline btn-small" data-home>Back</button>
       </div>
       <div class="portal-card" style="max-width:470px;margin:auto">
         <form id="adminLoginForm">
@@ -333,7 +323,20 @@
     </section>
 
     <section class="view" id="adminView">
-      <div class="view-toolbar"><div><h2>Election administration</h2><p class="subtle">Candidate registry, election controls and ballot tally.</p></div><button class="btn btn-outline btn-small" id="adminLogout">Sign out</button></div>
+      <div class="view-toolbar">
+        <div><h2>Election administration</h2><p class="subtle">Candidate registry, election controls and ballot tally.</p></div>
+        <div class="admin-login-toolbar-actions">
+          <details class="admin-menu">
+            <summary aria-label="More administrator options" title="More options">⋮</summary>
+            <div class="admin-menu-list">
+              <button type="button" data-admin-feature="results">Election results</button>
+              <button type="button" data-admin-feature="chat">Reply to students</button>
+              <button type="button" data-admin-feature="story">Our Story</button>
+            </div>
+          </details>
+          <button class="btn btn-outline btn-small" id="adminLogout">Sign out</button>
+        </div>
+      </div>
       <div class="stats-grid" id="adminStats"></div>
       <div class="admin-columns">
         <div>
@@ -459,7 +462,6 @@
     let adminAuthenticated = false;
     let currentMatric = "";
     let activeChatThread = "";
-    let pendingAdminFeature = "";
     let toastTimer;
 
     function loadData() {
@@ -747,8 +749,10 @@
     }
     function openAdminFeature(feature) {
       document.querySelector(".admin-menu").open = false;
+      if (!adminAuthenticated) {
+        return notify("Sign in as an administrator to open this feature.");
+      }
       if (feature === "story") {
-        pendingAdminFeature = "";
         showView("storyView");
         return;
       }
@@ -758,10 +762,8 @@
       if (feature === "results" && !data.ballots.length) {
         return notify("There are no submitted ballots to show results for yet.");
       }
-      pendingAdminFeature = feature;
-      updateAdminLogin();
-      showView("adminLoginView");
-      document.getElementById("adminPassword").focus();
+      const targetId = feature === "results" ? "resultsPanel" : "chatPanelAdmin";
+      document.getElementById(targetId).scrollIntoView({ behavior: "smooth", block: "start" });
     }
     async function readImage(file, maxWidth = 1000) {
       if (!file || !file.type.startsWith("image/")) throw new Error("Please choose an image file.");
@@ -812,10 +814,9 @@
       notify("Ballot submitted on this device. Thank you for voting.");
     });
     document.getElementById("adminEntry").addEventListener("click", () => {
-      pendingAdminFeature = "";
       updateAdminLogin(); showView("adminLoginView");
     });
-    document.querySelectorAll("[data-admin-feature]").forEach(button => button.addEventListener("click", () => {
+    document.querySelectorAll("#adminView [data-admin-feature]").forEach(button => button.addEventListener("click", () => {
       openAdminFeature(button.dataset.adminFeature);
     }));
     document.getElementById("chatLauncher").addEventListener("click", () => {
@@ -867,19 +868,12 @@
       adminAuthenticated = true;
       document.getElementById("adminPassword").value = "";
       render();
-      const requestedFeature = pendingAdminFeature;
-      pendingAdminFeature = "";
       showView("adminView");
-      if (requestedFeature) {
-        const targetId = requestedFeature === "results" ? "resultsPanel" : "chatPanelAdmin";
-        window.setTimeout(() => document.getElementById(targetId).scrollIntoView({ behavior: "smooth", block: "start" }), 0);
-      }
     });
     document.getElementById("adminLogout").addEventListener("click", () => {
       adminAuthenticated = false; showView("homeView");
     });
     document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => {
-      pendingAdminFeature = "";
       showView("homeView");
     }));
     document.getElementById("candidateForm").addEventListener("submit", async event => {

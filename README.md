@@ -12,7 +12,7 @@ The first admin sign-in creates a browser-local password. From the admin dashboa
 
 The live chat button provides a support conversation for students who cannot log in or vote. Messages update across tabs in the same browser, and an authenticated administrator can reply from the Student live chat panel. The static portal does not connect separate devices or browsers.
 
-The three-dot menu on the administrator sign-in page links to final election results, student replies, and the portal's Our Story page. Results are available through that menu only after voting is stopped and ballots have been submitted; results and student replies require administrator sign-in.
+After administrator sign-in, a three-dot menu in the admin dashboard links to final election results, student replies, and the portal's Our Story page. Results are available only after voting is stopped and ballots have been submitted.
 
 ## Important
 
