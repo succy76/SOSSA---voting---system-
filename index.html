@@ -158,6 +158,7 @@
     .file-label input { display: none; }
     .toast { position: fixed; z-index: 3; right: 20px; bottom: 20px; max-width: min(380px, calc(100vw - 40px)); padding: 12px 15px; border-radius: 8px; color: white; background: var(--navy); box-shadow: 0 8px 26px rgba(0,0,0,.2); font-size: 12px; }
     .toast[hidden] { display: none; }
+    .save-state { margin: 10px 0 0; color: var(--green); font-size: 11px; font-weight: 750; }
     .footer { position: relative; z-index: 1; padding: 18px 0; border-top: 1px solid var(--line); background: rgba(255,255,255,.72); }
     .footer-inner { display: flex; justify-content: space-between; gap: 12px; color: #71808e; font-size: 10px; }
     @media (max-width: 700px) {
@@ -270,13 +271,14 @@
               </select>
               <button class="btn btn-outline" type="submit">Apply count</button>
             </form>
-            <form id="positionForm" class="inline-form"><input id="positionName" maxlength="60" placeholder="e.g. Chief Librarian" required><button class="btn btn-outline" type="submit">Add position</button></form>
+            <form id="positionForm" class="inline-form"><input id="positionName" maxlength="60" placeholder="e.g. Chief Librarian" required><button class="btn btn-outline" type="submit">Save position</button></form>
             <div id="positionList" class="candidate-list" style="margin-top:11px"></div>
             <form id="positionRenameForm" class="rename-form">
               <select id="positionToRename" aria-label="Position to change" required></select>
               <input id="renamedPosition" maxlength="60" placeholder="New position name" required>
-              <button class="btn btn-outline" type="submit">Change position</button>
+              <button class="btn btn-outline" type="submit">Save position name</button>
             </form>
+            <p class="save-state" id="positionSaveState">Changes are saved automatically on this browser.</p>
           </section>
           <section class="panel">
             <div class="panel-title"><div><h3>Eligible student matric numbers</h3><p id="eligibleCount">0 / 1,000 approved matric numbers</p><p>Only numbers entered here can sign in on this browser. Add one number per line before starting voting; entries are not checked against DELSU records.</p></div></div>
@@ -319,6 +321,7 @@
   <script>
     "use strict";
     const STORAGE_KEY = "delsuEconomicsElectionDemo.v1";
+    const STORAGE_BACKUP_KEY = "delsuEconomicsElectionDemo.backup.v1";
     const DEFAULT_POSITIONS = [
       "President", "Vice President", "General Secretary", "Assistant Secretary",
       "Financial Secretary", "Treasurer", "Public Relations Officer", "Welfare Officer", "Chief Librarian"
@@ -340,7 +343,8 @@
     let toastTimer;
 
     function loadData() {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      let saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) saved = localStorage.getItem(STORAGE_BACKUP_KEY);
       if (!saved) return initialData();
       const parsed = JSON.parse(saved);
       if (!parsed || !Array.isArray(parsed.positions) || !Array.isArray(parsed.candidates) || !Array.isArray(parsed.ballots) || !Array.isArray(parsed.voters)) {
@@ -350,7 +354,17 @@
       return parsed;
     }
     function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const serialized = JSON.stringify(data);
+      try {
+        localStorage.setItem(STORAGE_KEY, serialized);
+        localStorage.setItem(STORAGE_BACKUP_KEY, serialized);
+        const saveState = document.getElementById("positionSaveState");
+        if (saveState) saveState.textContent = "Saved — names and positions remain after refresh.";
+        return true;
+      } catch (error) {
+        notify("Could not save: browser storage is full or unavailable.");
+        return false;
+      }
     }
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, character => ({
@@ -632,7 +646,7 @@
       if (!name) return notify("Enter a position name.");
       if (data.positions.some(position => position.name.toLowerCase() === name.toLowerCase())) return notify("That position already exists.");
       data.positions.push({ id: newId(), name });
-      saveData(); event.target.reset(); render(); notify("Position added.");
+      saveData(); event.target.reset(); render(); notify("Position saved and retained.");
     });
     document.getElementById("positionCountForm").addEventListener("submit", event => {
       event.preventDefault();
@@ -671,7 +685,7 @@
       const position = data.positions.find(item => item.id === id);
       if (!position) return notify("Choose a valid position.");
       position.name = name;
-      saveData(); event.target.reset(); render(); notify("Position name updated.");
+      saveData(); event.target.reset(); render(); notify("Position name saved and retained.");
     });
     document.getElementById("eligibleForm").addEventListener("submit", event => {
       event.preventDefault();
