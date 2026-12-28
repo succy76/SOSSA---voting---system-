@@ -63,6 +63,10 @@
       padding: 11px 14px; margin-bottom: 20px; border: 1px solid #e8d6a5; border-radius: 8px;
       background: #fff9e9; color: #6f5622; font-size: 12px; line-height: 1.55;
     }
+    .welcome-message {
+      padding: 13px 16px; margin-bottom: 20px; border: 1px solid #c9e2e8; border-radius: 9px;
+      background: #eaf5f7; color: var(--navy); font-size: 14px; font-weight: 750; line-height: 1.5; text-align: center;
+    }
     .hero {
       padding: 34px 38px; border-radius: 14px; color: white;
       background: linear-gradient(115deg, rgba(10,32,54,.98), rgba(23,111,157,.9));
@@ -187,7 +191,7 @@
   </header>
 
   <main class="page">
-    <div class="prototype-note"><strong>Prototype notice:</strong> Student numbers, passwords, ballots and results are stored only in this browser. Matriculation numbers are not verified against DELSU records, and data is not shared across devices.</div>
+    <div class="welcome-message">Great Delsuite, great brain! Vote right and vote wisely.</div>
     <section class="hero">
       <div class="eyebrow">Economics Department · DELSU</div>
       <h1>Student Election Portal</h1>
@@ -219,7 +223,7 @@
 
     <section class="view" id="studentView">
       <div class="view-toolbar"><div><h2 id="studentViewTitle">Your ballot</h2><p class="subtle" id="studentGreeting"></p></div><button class="btn btn-outline btn-small" data-home>Exit</button></div>
-      <div class="prototype-note">Choose one candidate for each listed position. Your selections and the candidate vote counts shown here are stored on this device only; they do not include votes from other devices.</div>
+      <div class="welcome-message">Great Delsuite, great brain! Vote right and vote wisely.</div>
       <form id="ballotForm"><div class="positions" id="ballotPositions"></div><button class="btn btn-primary wide" style="margin-top:15px" type="submit">Review and submit ballot</button></form>
     </section>
 
@@ -309,7 +313,7 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>DELSU · Economics Department Student Election Portal</span><span>Prototype interface · For demonstration only</span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>DELSU · Economics Department Student Election Portal</span><span>Demo data is stored in this browser only.</span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
@@ -562,7 +566,7 @@
       currentMatric = document.getElementById("matricInput").value.trim().toUpperCase();
       if (!currentMatric) return notify("Enter your matriculation number.");
       if (!data.eligibleMatricNumbers.includes(currentMatric)) return notify("This matriculation number is not on the approved voter roster. Contact the election administrator.");
-      document.getElementById("studentGreeting").textContent = `Welcome, great Delsuite! Vote your choice and vote right. Signed in as ${currentMatric}.`;
+      document.getElementById("studentGreeting").textContent = `Signed in as ${currentMatric}`;
       renderBallot(); showView("studentView");
     });
     document.getElementById("ballotForm").addEventListener("submit", event => {
