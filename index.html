@@ -379,9 +379,10 @@
           <section class="panel">
             <div class="panel-title"><div><h3>Eligible student matric numbers</h3><p id="eligibleCount">0 / 1,000 approved matric numbers</p><p>Only numbers entered here can sign in on this browser. Add one number per line before starting voting; entries are not checked against DELSU records.</p></div></div>
             <form id="eligibleForm">
-              <div class="field"><label for="eligibleRosterPhoto">Take or upload a clear photo of the matriculation list</label><input id="eligibleRosterPhoto" type="file" accept="image/*" capture="environment"><p class="fine-print">OCR tools load from the internet; the photo is processed in this browser and is not uploaded. Check every extracted number before approving voters.</p></div>
+              <div class="field"><label for="eligibleRosterPhoto">Choose a photo of the matriculation list</label><input id="eligibleRosterPhoto" type="file" accept="image/*"><p class="fine-print">Selecting a photo starts OCR automatically. The photo is processed in this browser and is not uploaded. Check every extracted number before approving voters.</p></div>
               <button class="btn btn-outline" id="extractRosterPhoto" type="button">Read matriculation numbers from photo</button>
               <p class="fine-print" id="rosterOcrStatus" role="status" aria-live="polite"></p>
+              <p class="fine-print" id="eligibleRosterLockNote" role="status"></p>
               <div class="field"><label for="eligibleMatricList">Review and edit approved matriculation numbers (one per line, up to 1,000)</label><textarea id="eligibleMatricList" rows="4" placeholder="FSS/24/25/309567&#10;FSS/24/25/309568" required></textarea></div>
               <button class="btn btn-primary" type="submit">Add approved numbers</button>
             </form>
@@ -497,7 +498,7 @@
       if (!tesseractLoadPromise) {
         const loading = new Promise((resolve, reject) => {
           const script = document.createElement("script");
-          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+          script.src = "assets/ocr/tesseract.min.js";
           script.onload = () => window.Tesseract
             ? resolve(window.Tesseract)
             : reject(new Error("The OCR library did not load correctly."));
@@ -632,10 +633,16 @@
       const numbers = data.eligibleMatricNumbers;
       document.getElementById("eligibleCount").textContent = `${numbers.length.toLocaleString()} / 1,000 approved matric numbers`;
       const rosterFull = numbers.length >= 1000;
-      document.getElementById("eligibleMatricList").disabled = rosterFull || data.electionOpen || data.ballots.length > 0;
-      document.querySelector("#eligibleForm button[type=submit]").disabled = rosterFull || data.electionOpen || data.ballots.length > 0;
-      document.getElementById("eligibleRosterPhoto").disabled = rosterFull || data.electionOpen || data.ballots.length > 0;
-      document.getElementById("extractRosterPhoto").disabled = rosterFull || data.electionOpen || data.ballots.length > 0;
+      const rosterLocked = data.electionOpen || data.ballots.length > 0;
+      document.getElementById("eligibleMatricList").disabled = rosterFull || rosterLocked;
+      document.querySelector("#eligibleForm button[type=submit]").disabled = rosterFull || rosterLocked;
+      document.getElementById("eligibleRosterPhoto").disabled = rosterFull || rosterLocked;
+      document.getElementById("extractRosterPhoto").disabled = rosterFull || rosterLocked;
+      document.getElementById("eligibleRosterLockNote").textContent = rosterFull
+        ? "The voter roster is full. Remove a number to add another."
+        : rosterLocked
+          ? "The voter roster is locked once voting opens or a ballot is recorded."
+          : "";
       host.innerHTML = numbers.length ? numbers.map(matric => `
         <div class="candidate-row">
           <div class="candidate-meta"><strong>${escapeHtml(matric)}</strong><span>Approved student</span></div>
@@ -988,6 +995,11 @@
       saveData(); event.target.reset(); render();
       notify(additions.length ? `${additions.length} student number${additions.length === 1 ? "" : "s"} added to the roster.` : "All entered numbers are already on the roster.");
     });
+    document.getElementById("eligibleRosterPhoto").addEventListener("change", () => {
+      if (document.getElementById("eligibleRosterPhoto").files[0]) {
+        document.getElementById("extractRosterPhoto").click();
+      }
+    });
     document.getElementById("extractRosterPhoto").addEventListener("click", async event => {
       const photo = document.getElementById("eligibleRosterPhoto").files[0];
       const status = document.getElementById("rosterOcrStatus");
@@ -1004,7 +1016,12 @@
       try {
         const tesseract = await loadTesseract();
         status.textContent = "Reading the photo. This may take a little while...";
-        worker = await tesseract.createWorker("eng");
+        worker = await tesseract.createWorker("eng", 1, {
+          workerPath: "assets/ocr/worker.min.js",
+          corePath: "assets/ocr/tesseract-core-lstm.wasm.js",
+          langPath: "assets/ocr/eng/4.0.0_best_int",
+          gzip: true
+        });
         const { data: result } = await worker.recognize(photo);
         const text = result.text.toUpperCase();
         const standardNumbers = [...text.matchAll(/\b([A-Z]{2,})\s*(?:[\/\\-]\s*|\s+)(\d{2,4})(?:[\/\\-]\s*|\s+)(\d{2,4})(?:[\/\\-]\s*|\s+)(\d{3,})\b/g)]
