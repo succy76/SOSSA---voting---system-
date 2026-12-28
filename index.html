@@ -114,7 +114,8 @@
     .btn-outline { color: var(--navy); border-color: #cbd7e0; background: white; }
     .btn-danger { color: white; background: var(--red); }
     .btn-small { min-height: 32px; padding: 6px 10px; font-size: 11px; }
-    .text-link { padding: 0; border: 0; color: var(--blue); background: transparent; font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .text-link { padding: 4px 0; border: 0; color: var(--blue); background: transparent; font-size: 14px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+    .recovery-action { margin: 12px 0 0; text-align: center; }
     .wide { width: 100%; }
     .fine-print { margin: 10px 0 0; color: #71808e; font-size: 10px; line-height: 1.5; }
     .view { display: none; }
@@ -306,7 +307,7 @@
           <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
           <button class="btn btn-dark wide" id="adminLoginButton" type="submit">Sign in</button>
         </form>
-        <p class="fine-print"><button class="text-link" id="adminForgotPassword" type="button" aria-controls="adminRecoveryMessage" aria-expanded="false">Forgot password?</button></p>
+        <p class="recovery-action"><button class="text-link" id="adminForgotPassword" type="button" aria-controls="adminRecoveryMessage" aria-expanded="false">Forgot password? Reset password</button></p>
         <p class="prototype-note" id="adminRecoveryMessage" role="status" hidden></p>
         <p class="fine-print" id="adminLoginNote"></p>
       </div>
@@ -748,7 +749,7 @@
       document.getElementById("adminPassword").autocomplete = firstSetup ? "new-password" : "current-password";
       document.getElementById("adminLoginNote").textContent = firstSetup
         ? "Use at least 10 characters. This password is stored as a browser-side hash and is not secure for a real election."
-        : "Forgotten passwords cannot be recovered; resetting demo data will clear the local election and password.";
+        : "This prototype stores the admin password only in this browser; email recovery is not configured.";
     }
     function openAdminFeature(feature) {
       document.querySelector(".admin-menu").open = false;
