@@ -353,10 +353,20 @@
             <form id="candidateForm" class="candidate-form-grid">
               <div class="field full"><label for="candidateName">Candidate name</label><input id="candidateName" required maxlength="80" placeholder="Full name"></div>
               <div class="field"><label for="candidatePosition">Contesting position</label><select id="candidatePosition" required></select></div>
-              <div class="field"><label for="candidatePhoto">Candidate portrait (optional)</label><input id="candidatePhoto" type="file" accept="image/*"></div>
+              <div class="field">
+                <label for="candidatePhoto">Candidate portrait (optional)</label>
+                <label class="file-label">Choose candidate photo<input id="candidatePhoto" type="file" accept="image/*"></label>
+                <p class="fine-print" id="candidatePhotoStatus">This photo appears beside the candidate on the ballot.</p>
+                <img id="candidatePhotoPreview" alt="Candidate photo preview" style="width:54px;height:54px;object-fit:cover;border-radius:8px;margin-top:8px" hidden>
+              </div>
               <div class="field full"><label for="candidateManifesto">Short statement / manifesto (optional)</label><textarea id="candidateManifesto" rows="2" maxlength="240" placeholder="A short introduction or priority"></textarea></div>
               <div class="field full"><button class="btn btn-primary" type="submit">Add candidate</button></div>
             </form>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><div><h3>Candidate and ballot background photo</h3><p>Choose an image to show faintly behind the candidate list and student ballot.</p></div></div>
+            <label class="file-label">Choose background photo<input id="brandingUpload" type="file" accept="image/*"></label>
+            <button class="btn btn-outline btn-small" id="removeBranding" type="button" style="margin-left:7px">Remove background photo</button>
           </section>
           <section class="panel">
             <div class="panel-title"><div><h3>Positions</h3><p>Choose 8, 9 or 10 positions, then rename them or add candidate-specific offices.</p></div></div>
@@ -387,11 +397,6 @@
               <button class="btn btn-primary" type="submit">Add approved numbers</button>
             </form>
             <div id="eligibleList" class="candidate-list" style="margin-top:12px"></div>
-          </section>
-          <section class="panel">
-            <div class="panel-title"><div><h3>Department artwork</h3><p>Choose the attached Economics Department image to show faintly behind both portals.</p></div></div>
-            <label class="file-label">Upload department image<input id="brandingUpload" type="file" accept="image/*"></label>
-            <button class="btn btn-outline btn-small" id="removeBranding" type="button" style="margin-left:7px">Remove background image</button>
           </section>
         </div>
         <div>
@@ -607,6 +612,14 @@
       document.getElementById("artOverlay").style.backgroundImage = data.brandingImage
         ? `url("${data.brandingImage}")`
         : "none";
+    }
+    function clearCandidatePhotoPreview() {
+      const preview = document.getElementById("candidatePhotoPreview");
+      const previewUrl = preview.getAttribute("src");
+      if (previewUrl && previewUrl.startsWith("blob:")) URL.revokeObjectURL(previewUrl);
+      preview.removeAttribute("src");
+      preview.hidden = true;
+      document.getElementById("candidatePhotoStatus").textContent = "This photo appears beside the candidate on the ballot. Images must be 3 MB or smaller.";
     }
     function initials(name) {
       return name.trim().split(/\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase();
@@ -912,6 +925,15 @@
     document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => {
       showView("homeView");
     }));
+    document.getElementById("candidatePhoto").addEventListener("change", event => {
+      clearCandidatePhotoPreview();
+      const photo = event.currentTarget.files[0];
+      if (!photo) return;
+      const preview = document.getElementById("candidatePhotoPreview");
+      preview.src = URL.createObjectURL(photo);
+      preview.hidden = false;
+      document.getElementById("candidatePhotoStatus").textContent = `${photo.name} selected.`;
+    });
     document.getElementById("candidateForm").addEventListener("submit", async event => {
       event.preventDefault();
       if (!adminAuthenticated || data.electionOpen || data.ballots.length) return notify("Candidate records cannot be changed while voting is open or after a ballot is recorded.");
@@ -925,7 +947,7 @@
           id: newId(), name, positionId, photo,
           manifesto: document.getElementById("candidateManifesto").value.trim()
         });
-        saveData(); event.target.reset(); render(); notify("Candidate added to the registry.");
+        saveData(); event.target.reset(); clearCandidatePhotoPreview(); render(); notify("Candidate added to the registry.");
       } catch (error) {
         notify(error.message);
       }
