@@ -114,8 +114,6 @@
     .btn-outline { color: var(--navy); border-color: #cbd7e0; background: white; }
     .btn-danger { color: white; background: var(--red); }
     .btn-small { min-height: 32px; padding: 6px 10px; font-size: 11px; }
-    .text-link { padding: 4px 0; border: 0; color: var(--blue); background: transparent; font-size: 14px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
-    .recovery-action { margin: 12px 0 0; text-align: center; }
     .wide { width: 100%; }
     .fine-print { margin: 10px 0 0; color: #71808e; font-size: 10px; line-height: 1.5; }
     .view { display: none; }
@@ -273,7 +271,7 @@
     <section class="view active" id="homeView" aria-label="Portal sign in">
       <div class="portal-grid">
         <article class="portal-card">
-          <div class="card-heading"><div class="icon-box" aria-hidden="true">✓</div><div><h2>FSS COMPLETE</h2><p>Sign in with your FSS matriculation number to access your ballot.</p></div></div>
+          <div class="card-heading"><div class="icon-box" aria-hidden="true">✓</div><div><h2>Login with your matriculation number to vote for your right candidate</h2><p>Sign in with your FSS matriculation number to access your ballot.</p></div></div>
           <form id="studentLoginForm">
             <div class="login-options">
               <div class="field"><label for="matricInput">FSS matriculation number</label><input id="matricInput" name="matric" autocomplete="username" placeholder="e.g. FSS/24/25/309567" required></div>
@@ -307,8 +305,6 @@
           <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
           <button class="btn btn-dark wide" id="adminLoginButton" type="submit">Sign in</button>
         </form>
-        <p class="recovery-action"><button class="text-link" id="adminForgotPassword" type="button" aria-controls="adminRecoveryMessage" aria-expanded="false">Forgot password? Reset password</button></p>
-        <p class="prototype-note" id="adminRecoveryMessage" role="status" hidden></p>
         <p class="fine-print" id="adminLoginNote"></p>
       </div>
     </section>
@@ -749,7 +745,7 @@
       document.getElementById("adminPassword").autocomplete = firstSetup ? "new-password" : "current-password";
       document.getElementById("adminLoginNote").textContent = firstSetup
         ? "Use at least 10 characters. This password is stored as a browser-side hash and is not secure for a real election."
-        : "This prototype stores the admin password only in this browser; email recovery is not configured.";
+        : "This prototype stores the admin password only in this browser and is not secure for a real election.";
     }
     function openAdminFeature(feature) {
       document.querySelector(".admin-menu").open = false;
@@ -819,12 +815,6 @@
     });
     document.getElementById("adminEntry").addEventListener("click", () => {
       updateAdminLogin(); showView("adminLoginView");
-    });
-    document.getElementById("adminForgotPassword").addEventListener("click", event => {
-      const message = document.getElementById("adminRecoveryMessage");
-      message.textContent = "Email password recovery is not configured for this browser-only demo. No reset email was sent.";
-      message.hidden = false;
-      event.currentTarget.setAttribute("aria-expanded", "true");
     });
     document.querySelectorAll("#adminView [data-admin-feature]").forEach(button => button.addEventListener("click", () => {
       openAdminFeature(button.dataset.adminFeature);
