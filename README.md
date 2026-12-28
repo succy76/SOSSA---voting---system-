@@ -1,1 +1,15 @@
-# SOSSA---voting---system-
+# DELSU Economics Department Election Portal
+
+A single-page, responsive election portal prototype for the Delta State University Economics Department.
+
+The supplied Economics Department artwork is included in `assets/economics-department-logo.jpg` and cropped into the portal header.
+
+## Run locally
+
+Open `index.html` in a browser, or serve this directory with `python3 -m http.server 8000`.
+
+The first admin sign-in creates a browser-local password. From the admin dashboard, set the election to 8, 9 or 10 positions, rename positions, add up to 1,000 approved student matriculation numbers (one per line), register candidates and portraits for every position, optionally upload the department artwork as the shared portal background, then start the election. Students must enter a matriculation number on the local roster and submit one ballot for each position. Candidate vote totals are shown on the student ballot and update across tabs in the same browser.
+
+## Important
+
+This is a front-end demonstration, not an official or secure voting system. Candidate details, the approved matriculation roster, password hash, ballots, and results are stored in browser `localStorage`; student identities are not verified, data is not shared across devices, and the roster and vote totals can be tampered with. Do not use for an official election without a secure server-side identity provider, shared ballot storage, access controls, and an election process approved by the department.
