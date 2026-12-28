@@ -682,6 +682,10 @@
           return `<div class="result-row"><span class="result-label" title="${escapeHtml(candidate.name)}">${escapeHtml(candidate.name)}${resultBadge ? `<span class="result-winner">${resultBadge}</span>` : ""}</span><div class="bar-track"><div class="bar" style="width:${percent}%"></div></div><span class="result-count">${votes}</span></div>`;
         }).join("") : `<div class="empty" style="margin-top:8px">No candidates for this position.</div>`}<div class="subtle">Position votes: ${total}</div></div>`;
       }).join("");
+      if (!data.electionOpen) {
+        const voters = [...new Set(data.voters)].sort((a, b) => a.localeCompare(b));
+        results.innerHTML += `<div style="border-top:1px solid #e1e8ed;padding-top:12px"><strong style="font-size:12px;color:var(--navy)">Matriculation numbers who voted (${voters.length})</strong>${voters.length ? `<ul style="margin:8px 0 0;padding-left:22px">${voters.map(matric => `<li>${escapeHtml(matric)}</li>`).join("")}</ul>` : `<p class="subtle">No voters recorded.</p>`}</div>`;
+      }
     }
     function renderStats() {
       const voters = new Set(data.ballots.map(ballot => ballot.matric)).size;
