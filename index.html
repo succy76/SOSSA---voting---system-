@@ -354,14 +354,15 @@
               <div class="field full"><label for="candidateName">Candidate name</label><input id="candidateName" required maxlength="80" placeholder="Full name"></div>
               <div class="field"><label for="candidatePosition">Contesting position</label><select id="candidatePosition" required></select></div>
               <div class="field">
-                <label for="candidatePhoto">Candidate portrait (optional)</label>
-                <label class="file-label">Choose candidate photo<input id="candidatePhoto" type="file" accept="image/*"></label>
+                <label for="candidatePhoto">Candidate portrait (optional, up to 12 MB)</label>
+                <input id="candidatePhoto" type="file" accept="image/*">
                 <p class="fine-print" id="candidatePhotoStatus">This photo appears beside the candidate on the ballot.</p>
                 <img id="candidatePhotoPreview" alt="Candidate photo preview" style="width:54px;height:54px;object-fit:cover;border-radius:8px;margin-top:8px" hidden>
               </div>
               <div class="field full"><label for="candidateManifesto">Short statement / manifesto (optional)</label><textarea id="candidateManifesto" rows="2" maxlength="240" placeholder="A short introduction or priority"></textarea></div>
               <div class="field full"><button class="btn btn-primary" type="submit">Add candidate</button></div>
             </form>
+            <p class="fine-print" id="candidateFormLockNote" role="status"></p>
           </section>
           <section class="panel">
             <div class="panel-title"><div><h3>Candidate and ballot background photo</h3><p>Choose an image to show faintly behind the candidate list and student ballot.</p></div></div>
@@ -619,7 +620,7 @@
       if (previewUrl && previewUrl.startsWith("blob:")) URL.revokeObjectURL(previewUrl);
       preview.removeAttribute("src");
       preview.hidden = true;
-      document.getElementById("candidatePhotoStatus").textContent = "This photo appears beside the candidate on the ballot. Images must be 3 MB or smaller.";
+      document.getElementById("candidatePhotoStatus").textContent = "This photo appears beside the candidate on the ballot. Images must be 12 MB or smaller.";
     }
     function initials(name) {
       return name.trim().split(/\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase();
@@ -773,8 +774,12 @@
       if (adminAuthenticated) {
         renderPositionSelect(); renderPositions(); renderCandidates(); renderResults();
         renderEligibleStudents(); renderAdminChat();
+        const candidateFormLocked = data.electionOpen || data.ballots.length > 0;
         document.querySelectorAll("#candidateForm input, #candidateForm select, #candidateForm textarea, #candidateForm button, #positionForm input, #positionForm button, #positionRenameForm select, #positionRenameForm input, #positionRenameForm button, #positionCountForm select, #positionCountForm button")
-          .forEach(control => { control.disabled = data.electionOpen || data.ballots.length > 0; });
+          .forEach(control => { control.disabled = candidateFormLocked; });
+        document.getElementById("candidateFormLockNote").textContent = candidateFormLocked
+          ? "Candidate details and photos are locked once voting opens or a ballot is recorded."
+          : "";
         if (data.positions.length >= 10) {
           document.querySelectorAll("#positionForm input, #positionForm button").forEach(control => { control.disabled = true; });
         }
@@ -814,9 +819,9 @@
       const targetId = feature === "results" ? "resultsPanel" : "chatPanelAdmin";
       document.getElementById(targetId).scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    async function readImage(file, maxWidth = 1000) {
+    async function readImage(file, maxWidth = 1000, maxFileSize = 3 * 1024 * 1024) {
       if (!file || !file.type.startsWith("image/")) throw new Error("Please choose an image file.");
-      if (file.size > 3 * 1024 * 1024) throw new Error("Image must be 3 MB or smaller.");
+      if (file.size > maxFileSize) throw new Error(`Image must be ${Math.round(maxFileSize / (1024 * 1024))} MB or smaller.`);
       const source = await new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
@@ -942,7 +947,7 @@
       if (!name || !positionId) return notify("Enter a name and choose a position.");
       try {
         const file = document.getElementById("candidatePhoto").files[0];
-        const photo = file ? await readImage(file, 500) : "";
+        const photo = file ? await readImage(file, 500, 12 * 1024 * 1024) : "";
         data.candidates.push({
           id: newId(), name, positionId, photo,
           manifesto: document.getElementById("candidateManifesto").value.trim()
