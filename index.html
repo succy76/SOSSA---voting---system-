@@ -80,14 +80,19 @@
     .status { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid rgba(255,255,255,.24); border-radius: 30px; color: white; font-size: 11px; font-weight: 700; }
     .status::before { width: 7px; height: 7px; border-radius: 50%; background: #d5b66d; content: ""; }
     .status.open::before { background: #62d0a6; box-shadow: 0 0 0 3px rgba(98,208,166,.18); }
-    .portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 18px; margin-top: 22px; }
+    .portal-grid { margin-top: 22px; }
     .portal-card, .panel, .position-card {
       border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.96);
       box-shadow: 0 6px 20px rgba(16,43,70,.045);
     }
     .portal-card { display: flex; flex-direction: column; padding: 23px; }
-    #homeView .portal-card { min-height: 245px; }
-    #homeView .portal-card form { margin-top: auto; }
+    #homeView .portal-card { min-height: 0; padding: 28px 30px; }
+    .login-options { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(180px, .8fr); align-items: stretch; gap: 18px; }
+    .login-options .field { margin: 14px 0 18px; }
+    .admin-login-option { display: flex; align-items: center; margin: 14px 0 18px; padding-left: 20px; border-left: 1px solid #cbd7e0; }
+    .admin-login-link { display: inline-flex; align-items: center; gap: 12px; padding: 8px; border: 0; color: var(--navy); background: transparent; font-size: 15px; font-weight: 750; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+    .admin-login-link:hover { color: var(--blue); }
+    .admin-login-link svg { width: 30px; height: 30px; flex: 0 0 auto; fill: currentColor; }
     .card-heading { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 16px; }
     .icon-box { width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 10px; color: var(--blue); background: #eaf4f8; font-size: 19px; }
     h2 { margin: 0; font: 600 21px/1.25 Georgia, "Times New Roman", serif; color: var(--navy); }
@@ -203,12 +208,8 @@
       .topbar-inner { min-height: 68px; }
       .top-label { display: none; }
       .hero { padding: 25px 22px; }
-      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .admin-columns { grid-template-columns: 1fr; }
-      #homeView .portal-card { min-height: 235px; padding: 12px; }
-      #homeView .card-heading { gap: 8px; }
-      #homeView .icon-box { width: 34px; height: 34px; }
-      #homeView h2 { font-size: 17px; }
+      #homeView .portal-card { padding: 22px; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .stat { padding: 13px; }
       .stat strong { font-size: 20px; }
@@ -217,6 +218,13 @@
       .rename-form { grid-template-columns: 1fr; }
       .view-toolbar { align-items: flex-start; }
       .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      #homeView .portal-card { padding: 17px; }
+      .login-options { grid-template-columns: minmax(0, 1fr) minmax(105px, .72fr); gap: 9px; }
+      .admin-login-option { padding-left: 9px; }
+      .admin-login-link { gap: 7px; padding: 5px 2px; font-size: 12px; }
+      .admin-login-link svg { width: 23px; height: 23px; }
     }
   </style>
 </head>
@@ -249,16 +257,18 @@
         <article class="portal-card">
           <div class="card-heading"><div class="icon-box" aria-hidden="true">✓</div><div><h2>FSS COMPLETE</h2><p>Sign in with your FSS matriculation number to access your ballot.</p></div></div>
           <form id="studentLoginForm">
-            <div class="field"><label for="matricInput">FSS matriculation number</label><input id="matricInput" name="matric" autocomplete="username" placeholder="e.g. FSS/24/25/309567" required></div>
+            <div class="login-options">
+              <div class="field"><label for="matricInput">FSS matriculation number</label><input id="matricInput" name="matric" autocomplete="username" placeholder="e.g. FSS/24/25/309567" required></div>
+              <div class="admin-login-option">
+                <button class="admin-login-link" id="adminEntry" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4Zm0 2c-4.1 0-7.5 2.1-7.5 4.8V22h15v-3.2c0-2.7-3.4-4.8-7.5-4.8Z"/></svg>
+                  <span>Administration Login</span>
+                </button>
+              </div>
+            </div>
             <button class="btn btn-primary wide" type="submit">Continue to student portal</button>
           </form>
           <p class="fine-print">One ballot per matriculation number on this browser. Your vote is recorded locally in this prototype.</p>
-        </article>
-        <article class="portal-card">
-          <div class="card-heading"><div class="icon-box" aria-hidden="true">▤</div><div><h2>Election administration</h2><p>Manage candidates, election status and live tally.</p></div></div>
-          <p class="subtle" style="margin:0 0 15px">Authorized department election administrators only.</p>
-          <button class="btn btn-dark wide" id="adminEntry" type="button">Admin sign in</button>
-          <p class="fine-print">The first administrator creates a password in this browser. This local password setup is not production-grade authentication.</p>
         </article>
       </div>
     </section>
