@@ -114,6 +114,7 @@
     .btn-outline { color: var(--navy); border-color: #cbd7e0; background: white; }
     .btn-danger { color: white; background: var(--red); }
     .btn-small { min-height: 32px; padding: 6px 10px; font-size: 11px; }
+    .text-link { padding: 0; border: 0; color: var(--blue); background: transparent; font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .wide { width: 100%; }
     .fine-print { margin: 10px 0 0; color: #71808e; font-size: 10px; line-height: 1.5; }
     .view { display: none; }
@@ -305,6 +306,8 @@
           <div class="field"><label for="adminPassword">Administrator password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
           <button class="btn btn-dark wide" id="adminLoginButton" type="submit">Sign in</button>
         </form>
+        <p class="fine-print"><button class="text-link" id="adminForgotPassword" type="button" aria-controls="adminRecoveryMessage" aria-expanded="false">Forgot password?</button></p>
+        <p class="prototype-note" id="adminRecoveryMessage" role="status" hidden></p>
         <p class="fine-print" id="adminLoginNote"></p>
       </div>
     </section>
@@ -815,6 +818,12 @@
     });
     document.getElementById("adminEntry").addEventListener("click", () => {
       updateAdminLogin(); showView("adminLoginView");
+    });
+    document.getElementById("adminForgotPassword").addEventListener("click", event => {
+      const message = document.getElementById("adminRecoveryMessage");
+      message.textContent = "Email password recovery is not configured for this browser-only demo. No reset email was sent.";
+      message.hidden = false;
+      event.currentTarget.setAttribute("aria-expanded", "true");
     });
     document.querySelectorAll("#adminView [data-admin-feature]").forEach(button => button.addEventListener("click", () => {
       openAdminFeature(button.dataset.adminFeature);
