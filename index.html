@@ -241,18 +241,18 @@
     <section class="view active" id="homeView" aria-label="Portal sign in">
       <div class="portal-grid">
         <article class="portal-card">
-          <div class="card-heading"><div class="icon-box" aria-hidden="true">▤</div><div><h2>Election administration</h2><p>Manage candidates, election status and live tally.</p></div></div>
-          <p class="subtle" style="margin:0 0 15px">Authorized department election administrators only.</p>
-          <button class="btn btn-dark wide" id="adminEntry" type="button">Admin sign in</button>
-          <p class="fine-print">The first administrator creates a password in this browser. This local password setup is not production-grade authentication.</p>
-        </article>
-        <article class="portal-card">
           <div class="card-heading"><div class="icon-box" aria-hidden="true">✓</div><div><h2>FSS COMPLETE</h2><p>Sign in with your FSS matriculation number to access your ballot.</p></div></div>
           <form id="studentLoginForm">
             <div class="field"><label for="matricInput">FSS matriculation number</label><input id="matricInput" name="matric" autocomplete="username" placeholder="e.g. FSS/24/25/309567" required></div>
             <button class="btn btn-primary wide" type="submit">Continue to student portal</button>
           </form>
           <p class="fine-print">One ballot per matriculation number on this browser. Your vote is recorded locally in this prototype.</p>
+        </article>
+        <article class="portal-card">
+          <div class="card-heading"><div class="icon-box" aria-hidden="true">▤</div><div><h2>Election administration</h2><p>Manage candidates, election status and live tally.</p></div></div>
+          <p class="subtle" style="margin:0 0 15px">Authorized department election administrators only.</p>
+          <button class="btn btn-dark wide" id="adminEntry" type="button">Admin sign in</button>
+          <p class="fine-print">The first administrator creates a password in this browser. This local password setup is not production-grade authentication.</p>
         </article>
       </div>
     </section>
