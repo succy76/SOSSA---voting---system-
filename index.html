@@ -298,6 +298,8 @@
           <section class="panel">
             <div class="panel-title"><div><h3>Candidate registry</h3><p id="candidateCount">No candidates added</p></div></div>
             <div id="candidateList" class="candidate-list"></div>
+            <button class="btn btn-primary wide" id="saveCandidateRegistry" type="button" style="margin-top:12px">Save all candidates</button>
+            <p class="save-state" id="candidateSaveState">All saved candidates remain after refresh.</p>
           </section>
           <section class="panel">
             <div class="panel-title"><div><h3>Live results</h3><p>Vote totals by candidate. Visible only to the administrator.</p></div></div>
@@ -737,6 +739,15 @@
     });
     document.getElementById("removeBranding").addEventListener("click", () => {
       data.brandingImage = ""; saveData(); applyBranding(); notify("Department background image removed.");
+    });
+    document.getElementById("saveCandidateRegistry").addEventListener("click", () => {
+      if (!adminAuthenticated) return notify("Sign in as an administrator.");
+      const saved = saveData();
+      if (saved) {
+        const state = document.getElementById("candidateSaveState");
+        state.textContent = `${data.candidates.length} candidate${data.candidates.length === 1 ? "" : "s"} saved for ${data.positions.length} positions.`;
+        notify("All candidates and positions have been saved.");
+      }
     });
     document.getElementById("passwordForm").addEventListener("submit", async event => {
       event.preventDefault();
