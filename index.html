@@ -174,7 +174,6 @@
     .empty { padding: 15px; border: 1px dashed #cbd8e1; border-radius: 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
     .inline-form { display: flex; gap: 8px; }
     .inline-form input { min-width: 0; }
-    .rename-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 12px; }
     .election-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .file-label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px dashed #b9c9d6; border-radius: 7px; color: var(--navy); background: white; font-size: 11px; font-weight: 700; cursor: pointer; }
     .file-label input { display: none; }
@@ -230,7 +229,6 @@
       .stat strong { font-size: 20px; }
       .candidate-form-grid { grid-template-columns: 1fr; }
       .candidate-form-grid .full { grid-column: auto; }
-      .rename-form { grid-template-columns: 1fr; }
       .view-toolbar { align-items: flex-start; }
       .footer-inner { flex-direction: column; }
       .story-highlights { grid-template-columns: 1fr; }
@@ -370,21 +368,9 @@
             <button class="btn btn-outline btn-small" id="removeBranding" type="button" style="margin-left:7px">Remove background photo</button>
           </section>
           <section class="panel">
-            <div class="panel-title"><div><h3>Positions</h3><p>Choose 8, 9 or 10 positions, then rename them or add candidate-specific offices.</p></div></div>
-            <form id="positionCountForm" class="election-controls" style="margin-bottom:12px">
-              <label for="positionCount" style="margin:0">Number of positions</label>
-              <select id="positionCount" aria-label="Number of election positions" style="width:auto;min-width:76px">
-                <option value="8">8</option><option value="9">9</option><option value="10">10</option>
-              </select>
-              <button class="btn btn-outline" type="submit">Apply count</button>
-            </form>
-            <form id="positionForm" class="inline-form"><input id="positionName" maxlength="60" placeholder="e.g. Chief Librarian" required><button class="btn btn-outline" type="submit">Save position</button></form>
+            <div class="panel-title"><div><h3>Positions</h3><p id="positionCount">0 / 10 positions. Add or rename one position at a time; other positions and their candidates stay unchanged.</p></div></div>
+            <form id="positionForm" class="inline-form"><input id="positionName" maxlength="60" placeholder="e.g. Chief Librarian" required><button class="btn btn-outline" type="submit">Add position</button></form>
             <div id="positionList" class="candidate-list" style="margin-top:11px"></div>
-            <form id="positionRenameForm" class="rename-form">
-              <select id="positionToRename" aria-label="Position to change" required></select>
-              <input id="renamedPosition" maxlength="60" placeholder="New position name" required>
-              <button class="btn btn-outline" type="submit">Save position name</button>
-            </form>
             <p class="save-state" id="positionSaveState">Changes are saved automatically on this browser.</p>
           </section>
           <section class="panel">
@@ -634,13 +620,6 @@
         ? data.positions.map(position => `<option value="${escapeHtml(position.id)}">${escapeHtml(position.name)}</option>`).join("")
         : `<option value="">Add an election position first</option>`;
       select.disabled = !data.positions.length;
-      const renameSelect = document.getElementById("positionToRename");
-      renameSelect.innerHTML = data.positions.length
-        ? data.positions.map(position => `<option value="${escapeHtml(position.id)}">${escapeHtml(position.name)}</option>`).join("")
-        : `<option value="">Add a position first</option>`;
-      renameSelect.disabled = !data.positions.length;
-      const countSelect = document.getElementById("positionCount");
-      countSelect.value = ["8", "9", "10"].includes(String(data.positions.length)) ? String(data.positions.length) : "";
     }
     function renderEligibleStudents() {
       const host = document.getElementById("eligibleList");
@@ -670,19 +649,47 @@
     }
     function renderPositions() {
       const list = document.getElementById("positionList");
+      document.getElementById("positionCount").textContent = `${data.positions.length} / 10 positions. Add or rename one position at a time; other positions and their candidates stay unchanged.`;
+      document.getElementById("positionName").disabled = data.electionOpen || data.ballots.length > 0 || data.positions.length >= 10;
+      document.querySelector("#positionForm button[type=submit]").disabled = data.electionOpen || data.ballots.length > 0 || data.positions.length >= 10;
       list.innerHTML = data.positions.length ? data.positions.map(position => {
         const count = data.candidates.filter(candidate => candidate.positionId === position.id).length;
-        return `<div class="candidate-row"><div class="candidate-meta"><strong>${escapeHtml(position.name)}</strong><span>${count} candidate${count === 1 ? "" : "s"}</span></div><button class="btn btn-outline btn-small" type="button" data-remove-position="${escapeHtml(position.id)}" ${data.electionOpen || data.ballots.length || data.positions.length <= 8 ? "disabled" : ""}>Remove</button></div>`;
+        return `<div class="candidate-row" data-position-row="${escapeHtml(position.id)}"><div class="candidate-meta"><strong>${escapeHtml(position.name)}</strong><span>${count} candidate${count === 1 ? "" : "s"}</span></div><button class="btn btn-outline btn-small" type="button" data-edit-position="${escapeHtml(position.id)}" ${data.electionOpen || data.ballots.length ? "disabled" : ""}>Edit</button><button class="btn btn-outline btn-small" type="button" data-remove-position="${escapeHtml(position.id)}" ${data.electionOpen || data.ballots.length || data.positions.length <= 8 ? "disabled" : ""}>Remove</button></div>`;
       }).join("") : `<div class="empty">No positions yet. Add the offices for this election.</div>`;
+      list.querySelectorAll("[data-edit-position]").forEach(button => button.addEventListener("click", () => {
+        const position = data.positions.find(item => item.id === button.dataset.editPosition);
+        const row = button.closest("[data-position-row]");
+        if (!position || !row) return notify("Could not find that position. Refresh the list and try again.");
+        row.innerHTML = `<form class="inline-form" data-edit-position-form="${escapeHtml(position.id)}"><input name="name" maxlength="60" value="${escapeHtml(position.name)}" aria-label="Position name" required><button class="btn btn-primary btn-small" type="submit">Save</button><button class="btn btn-outline btn-small" type="button" data-cancel-position="${escapeHtml(position.id)}">Cancel</button></form>`;
+        row.querySelector("input").focus();
+      }));
+      list.querySelectorAll("[data-edit-position-form]").forEach(form => form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!adminAuthenticated || data.electionOpen || data.ballots.length) return notify("Positions cannot be changed while voting is open or after a ballot is recorded.");
+        const id = form.dataset.editPositionForm;
+        const name = form.elements.name.value.trim();
+        if (!name) return notify("Enter a position name.");
+        if (data.positions.some(position => position.id !== id && position.name.toLowerCase() === name.toLowerCase())) return notify("That position already exists.");
+        const position = data.positions.find(item => item.id === id);
+        if (!position) return notify("Could not find that position. Refresh the list and try again.");
+        position.name = name;
+        if (!saveData()) return;
+        render(); notify("Position updated. Other positions and their candidates were left unchanged.");
+      }));
+      list.querySelectorAll("[data-cancel-position]").forEach(button => button.addEventListener("click", renderPositions));
       list.querySelectorAll("[data-remove-position]").forEach(button => button.addEventListener("click", () => {
         if (data.electionOpen || data.ballots.length) return notify("Positions cannot be changed while voting is open or after a ballot is recorded.");
         if (data.positions.length <= 8) return notify("Keep at least eight positions.");
         const id = button.dataset.removePosition;
+        const position = data.positions.find(item => item.id === id);
+        const candidateCount = data.candidates.filter(candidate => candidate.positionId === id).length;
+        if (!position) return notify("Could not find that position. Refresh the list and try again.");
+        if (!window.confirm(`Remove "${position.name}"${candidateCount ? ` and its ${candidateCount} candidate${candidateCount === 1 ? "" : "s"}` : ""}? Other positions will not be changed.`)) return;
         data.positions = data.positions.filter(position => position.id !== id);
         data.candidates = data.candidates.filter(candidate => candidate.positionId !== id);
-        saveData(); render(); notify("Position and its candidates removed.");
+        if (!saveData()) return;
+        render(); notify("Position and its candidates removed.");
       }));
-      renderPositionSelect();
     }
     function renderCandidates() {
       const list = document.getElementById("candidateList");
@@ -775,7 +782,7 @@
         renderPositionSelect(); renderPositions(); renderCandidates(); renderResults();
         renderEligibleStudents(); renderAdminChat();
         const candidateFormLocked = data.electionOpen || data.ballots.length > 0;
-        document.querySelectorAll("#candidateForm input, #candidateForm select, #candidateForm textarea, #candidateForm button, #positionForm input, #positionForm button, #positionRenameForm select, #positionRenameForm input, #positionRenameForm button, #positionCountForm select, #positionCountForm button")
+        document.querySelectorAll("#candidateForm input, #candidateForm select, #candidateForm textarea, #candidateForm button")
           .forEach(control => { control.disabled = candidateFormLocked; });
         document.getElementById("candidateFormLockNote").textContent = candidateFormLocked
           ? "Candidate details and photos are locked once voting opens or a ballot is recorded."
@@ -965,46 +972,8 @@
       if (!name) return notify("Enter a position name.");
       if (data.positions.some(position => position.name.toLowerCase() === name.toLowerCase())) return notify("That position already exists.");
       data.positions.push({ id: newId(), name });
-      saveData(); event.target.reset(); render(); notify("Position saved and retained.");
-    });
-    document.getElementById("positionCountForm").addEventListener("submit", event => {
-      event.preventDefault();
-      if (!adminAuthenticated || data.electionOpen || data.ballots.length) return notify("Positions cannot be changed while voting is open or after a ballot is recorded.");
-      const targetCount = Number(document.getElementById("positionCount").value);
-      if (![8, 9, 10].includes(targetCount)) return notify("Choose 8, 9 or 10 positions.");
-      const currentCount = data.positions.length;
-      if (targetCount === currentCount) return notify(`The election already has ${currentCount} positions.`);
-      if (targetCount < currentCount) {
-        const removed = data.positions.slice(targetCount);
-        const names = removed.map(position => position.name).join(", ");
-        if (!window.confirm(`Remove ${names} and their candidates?`)) return;
-        const removedIds = new Set(removed.map(position => position.id));
-        data.positions = data.positions.slice(0, targetCount);
-        data.candidates = data.candidates.filter(candidate => !removedIds.has(candidate.positionId));
-      } else {
-        while (data.positions.length < targetCount) {
-          const number = data.positions.length + 1;
-          let name = `Additional Position ${number}`;
-          let suffix = 2;
-          while (data.positions.some(position => position.name.toLowerCase() === name.toLowerCase())) {
-            name = `Additional Position ${number} (${suffix++})`;
-          }
-          data.positions.push({ id: newId(), name });
-        }
-      }
-      saveData(); render(); notify(`Election now has ${targetCount} positions. Rename any additional position and register candidates before starting.`);
-    });
-    document.getElementById("positionRenameForm").addEventListener("submit", event => {
-      event.preventDefault();
-      if (!adminAuthenticated || data.electionOpen || data.ballots.length) return notify("Positions cannot be changed while voting is open or after a ballot is recorded.");
-      const id = document.getElementById("positionToRename").value;
-      const name = document.getElementById("renamedPosition").value.trim();
-      if (!name) return notify("Enter a new position name.");
-      if (data.positions.some(position => position.id !== id && position.name.toLowerCase() === name.toLowerCase())) return notify("That position already exists.");
-      const position = data.positions.find(item => item.id === id);
-      if (!position) return notify("Choose a valid position.");
-      position.name = name;
-      saveData(); event.target.reset(); render(); notify("Position name saved and retained.");
+      if (!saveData()) return;
+      event.target.reset(); render(); notify("Position saved and retained.");
     });
     document.getElementById("eligibleForm").addEventListener("submit", event => {
       event.preventDefault();
