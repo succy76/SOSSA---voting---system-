@@ -508,7 +508,7 @@
             <h3>⚡ &nbsp;Quick Actions & Election Controls</h3>
             <div class="admin-overview-body">
               <div class="admin-duration-control"><label for="electionDuration">Duration</label><select id="electionDuration"><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">24 hours</option><option value="48">48 hours</option></select></div>
-              <div class="admin-quick-actions"><button class="btn btn-primary" type="button" data-admin-action="start">▶ Start Election</button><button class="btn btn-danger" type="button" data-admin-action="stop">■ End Election</button><button class="btn btn-outline" type="button" data-admin-scroll="positionsPanel">▣ Manage Positions</button><button class="btn btn-outline" type="button" data-admin-scroll="resultsPanel">🏆 View Results</button></div>
+              <div class="admin-quick-actions"><button class="btn btn-primary" type="button" data-admin-action="start">▶ Start Election</button> <button class="btn btn-outline" id="resetDemo" type="button">Reset demo data</button><button class="btn btn-danger" type="button" data-admin-action="stop">■ End Election</button><button class="btn <button class="btn btn-outline" id="resetDemo" type="button">Reset demo data</button> btn-outline" type="button" data-admin-scroll="positionsPanel">▣ Manage Positions</button><button class="btn btn-outline" type="button" data-admin-scroll="resultsPanel">🏆 View Results</button></div>
               <div class="admin-status-panel"><span>Storage <strong>Browser only</strong></span><span>Sync <strong>Off</strong></span><span>Election status <strong id="dashboardElectionStatus">Not started</strong></span></div>
             </div>
           </section>
@@ -520,7 +520,7 @@
             <div class="election-controls">
               <button class="btn btn-primary" id="startElection" type="button">Start election</button>
               <button class="btn btn-danger" id="stopElection" type="button">Stop election</button>
-              <button class="btn btn-outline" id="resetDemo" type="button">Reset demo data</button>
+              
             </div>
           </section>
           <section class="panel" id="candidateFormPanel">
