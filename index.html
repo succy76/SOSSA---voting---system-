@@ -146,8 +146,24 @@
     .admin-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr); gap: 16px; }
     .candidate-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
     .candidate-form-grid .full { grid-column: 1 / -1; }
-    .candidate-list { display: grid; gap: 9px; }
-    .candidate-row { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #e5ebf0; border-radius: 8px; }
+    .candidate-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; min-width:0; }
+    .candidate-row { display: flex; align-items: center; gap: 10px; min-width:0; padding: 10px; border: 1px solid #e5ebf0; border-radius: 8px; }
+    .qualification-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .qualification-column { min-width: 0; }
+    .qualification-column h4 { margin: 0 0 8px; color: var(--navy); font-size: 12px; }
+    .qualification-form { display: grid; gap: 8px; margin-bottom: 10px; }
+    .qualification-form input[type="text"], .qualification-form input[type="file"] { width: 100%; }
+    .qualification-card { position: relative; }
+    .qualification-card .candidate-meta { min-width: 0; }
+    .qualification-card .candidate-meta strong, .qualification-card .candidate-meta span { overflow-wrap: anywhere; }
+    .qualification-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .public-qualification-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .public-qualification-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+    .public-person-card { overflow:hidden; text-align:center; border:1px solid #e1e8ed; border-radius:10px; background:white; }
+    .public-person-photo { width:100%; height:170px; object-fit:cover; background:#edf3f6; }
+    .public-person-avatar { width:100%; height:170px; display:grid; place-items:center; color:var(--blue); background:#edf3f6; font-size:42px; font-weight:800; }
+    .public-person-card strong { display:block; padding:10px 8px 3px; color:var(--navy); }
+    .public-person-card span { display:block; min-height:30px; padding:0 8px 10px; color:var(--muted); font-size:10px; }
     .avatar { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 auto; overflow: hidden; border-radius: 50%; color: var(--blue); background: #e9f2f6; font-size: 12px; font-weight: 800; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .candidate-meta { min-width: 0; flex: 1; }
@@ -217,6 +233,106 @@
     .chat-admin-log .chat-bubble { max-width: 88%; }
     .footer { position: relative; z-index: 1; padding: 18px 0; border-top: 1px solid var(--line); background: rgba(255,255,255,.72); }
     .footer-inner { display: flex; justify-content: space-between; gap: 12px; color: #71808e; font-size: 10px; }
+    body.admin-mode { background:#f3f6fd; }
+    body.admin-mode > .topbar, body.admin-mode > main > .welcome-message, body.admin-mode > main > .hero { display:none; }
+    body.admin-mode > main.page { width:100%; max-width:none; padding:0; }
+    #adminView.active { display:block; }
+    .admin-shell { min-height:100vh; display:grid; grid-template-columns:244px minmax(0,1fr); background:#f3f6fd; }
+    .admin-sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; padding:18px 12px; color:white; background:linear-gradient(180deg,#071d4d,#06183d); }
+    .admin-sidebar-brand { display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 6px 16px; text-align:center; }
+    .admin-sidebar-brand .seal { width:58px;height:58px;border:0; }
+    .admin-sidebar-brand strong { font:700 15px/1.25 Georgia,serif; }
+    .admin-sidebar-brand span { color:#b9c9e8;font-size:10px; }
+    .admin-sidebar-title { margin:2px 0 12px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.05);font-size:13px;font-weight:750;line-height:1.35; }
+    .admin-nav { display:grid;gap:4px; }
+    .admin-nav button { display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:0;border-radius:8px;color:#e5edfc;background:transparent;font-size:12px;font-weight:650;text-align:left; }
+    .admin-nav button span:first-child { width:20px;text-align:center;font-size:16px; }
+    .admin-nav button:hover,.admin-nav button.active { color:white;background:#0754f6; }
+    .admin-profile { margin-top:20px;padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.07);font-size:11px; }
+    .admin-profile strong { display:block;font-size:13px; }
+    .admin-profile span { display:block;margin-top:3px;color:#c4d2ec; }
+    .admin-main { min-width:0;padding:0 22px 30px; }
+    .admin-topbar { position:sticky;z-index:5;top:0;display:flex;align-items:center;justify-content:space-between;min-height:76px;margin:0 -22px 14px;padding:0 24px;border-bottom:1px solid #e3e9f4;background:rgba(255,255,255,.96); }
+    .admin-topbar-title { display:flex;align-items:center;gap:14px;color:#0b2050; }
+    .admin-topbar-title strong { display:block;font-size:17px; }
+    .admin-topbar-title span { display:block;margin-top:2px;color:#60718c;font-size:12px; }
+    .admin-topbar-actions { display:flex;align-items:center;gap:9px; }
+    .admin-topbar-actions .admin-menu summary { border-color:#dbe3f1; }
+    .admin-welcome { min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px;padding:24px;border-radius:13px;color:white;background:linear-gradient(105deg,rgba(5,31,91,.98),rgba(8,67,170,.82)),url("assets/economics-department-logo.jpg") right 42% / auto 200% no-repeat;box-shadow:0 9px 22px rgba(12,44,114,.14); }
+    .admin-welcome h1 { margin:0;font:750 clamp(24px,3vw,34px)/1.15 system-ui,sans-serif; }
+    .admin-welcome p { margin:7px 0 0;color:#e0eaff;font-size:14px; }
+    .admin-welcome-date { display:inline-flex;gap:8px;margin-top:14px;padding:8px 11px;border-radius:7px;background:rgba(3,76,205,.76);font-size:12px; }
+    .admin-countdown { min-width:160px;padding:12px 15px;border:1px solid rgba(255,255,255,.26);border-radius:10px;background:rgba(1,19,64,.38);text-align:center; }
+    .admin-countdown span { display:block;color:#cadbff;font-size:10px;text-transform:uppercase;letter-spacing:.08em; }
+    .admin-countdown strong { display:block;margin-top:5px;font-size:22px;font-variant-numeric:tabular-nums; }
+    .admin-shell .stats-grid { gap:12px; }
+    .admin-shell .stat { display:flex;align-items:center;gap:13px;min-height:110px;padding:16px;border-color:#e0e8fa;box-shadow:0 3px 12px rgba(24,62,132,.07); }
+    .admin-shell .stat-icon { width:48px;height:48px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;color:white;background:#1773f9;font-size:21px; }
+    .admin-shell .stat:nth-child(2) .stat-icon { background:#0daf68; }
+    .admin-shell .stat:nth-child(3) .stat-icon { background:#6b22e8; }
+    .admin-shell .stat:nth-child(4) .stat-icon { background:#f49b0b; }
+    .admin-shell .stat span { color:#122858;font-size:11px; }
+    .admin-shell .stat strong { margin-top:2px;font-size:24px; }
+    .admin-overview-grid { display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;margin:0 0 15px; }
+    .admin-overview-card { min-width:0;overflow:hidden;border:1px solid #e0e8fa;border-radius:11px;background:white;box-shadow:0 3px 12px rgba(24,62,132,.06); }
+    .admin-overview-card h3 { margin:0;padding:12px 14px;color:white;background:#071e52;font-size:13px; }
+    .admin-overview-body { padding:13px; }
+    .turnout-wrap { display:flex;align-items:center;justify-content:center;gap:13px;min-height:155px; }
+    .turnout-ring { width:122px;height:122px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:conic-gradient(#1473f7 var(--turnout),#dce7fc 0); }
+    .turnout-ring > div { width:86px;height:86px;display:grid;place-content:center;border-radius:50%;background:white;text-align:center; }
+    .turnout-ring strong { font-size:20px; }
+    .turnout-ring span { color:#566987;font-size:10px; }
+    .turnout-copy { color:#243b66;font-size:11px;line-height:1.7; }
+    .overview-position { display:flex;align-items:center;gap:8px;padding:5px 0;color:#1b315b;font-size:11px; }
+    .overview-position span:last-child { margin-left:auto;padding:3px 8px;border-radius:20px;color:#07834a;background:#d9f9e9;font-size:9px;font-weight:750; }
+    .admin-quick-actions { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px; }
+    .admin-quick-actions .btn { flex:1 1 130px; }
+    .admin-section-title { display:flex;align-items:center;gap:8px;margin:24px 0 10px;color:#0c2555;font-size:16px; }
+    .admin-section-anchor { scroll-margin-top:90px; }
+    .admin-duration-control { display:flex;align-items:center;gap:8px;max-width:290px;margin-bottom:12px; }
+    .admin-duration-control label { flex:0 0 auto;margin:0; }
+    .admin-duration-control select { padding:8px 10px; }
+    .admin-status-panel { display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap; }
+    .admin-status-panel span { color:#405570;font-size:11px; }
+    .admin-status-panel strong { color:#039c58; }
+    .admin-shell .admin-columns { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .admin-shell .admin-columns > div { min-width:0; }
+    .admin-shell .panel { border-color:#e0e8fa;box-shadow:0 3px 12px rgba(24,62,132,.05); }
+    .admin-shell .panel-title h3 { color:#0a2458; }
+    .admin-shell #resultsPanel,.admin-shell #chatPanelAdmin { scroll-margin-top:90px; }
+    .admin-sidebar-toggle { display:none; }
+    @media(max-width:1050px) {
+      .admin-shell { grid-template-columns:210px minmax(0,1fr); }
+      .admin-main { padding:0 15px 25px; }
+      .admin-topbar { margin:0 -15px 12px;padding:0 15px; }
+      .admin-overview-grid { grid-template-columns:1fr 1fr; }
+      .admin-overview-card:last-child { grid-column:1 / -1; }
+    }
+    @media(max-width:760px) {
+      .admin-shell { grid-template-columns:1fr; }
+      .admin-sidebar { position:fixed;z-index:10;left:-260px;width:244px;transition:left .2s;box-shadow:8px 0 24px rgba(0,0,0,.2); }
+      .admin-shell.sidebar-open .admin-sidebar { left:0; }
+      .admin-sidebar-toggle { display:inline-flex; }
+      .admin-main { padding:0 12px 24px; }
+      .admin-topbar { margin:0 -12px 12px;min-height:66px;padding:0 12px; }
+      .admin-topbar-title strong { font-size:13px; }
+      .admin-topbar-title span { font-size:10px; }
+      .admin-welcome { min-height:140px;padding:18px; }
+      .admin-countdown { min-width:120px;padding:9px; }
+      .admin-countdown strong { font-size:18px; }
+      .admin-overview-grid { grid-template-columns:1fr; }
+      .admin-overview-card:last-child { grid-column:auto; }
+      .admin-shell .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .admin-shell .admin-columns { grid-template-columns:1fr; }
+    }
+    @media(max-width:480px) {
+      .admin-welcome { display:block; }
+      .admin-countdown { display:inline-block;margin-top:12px; }
+      .admin-shell .stat { gap:8px;padding:10px; }
+      .admin-shell .stat-icon { width:38px;height:38px;font-size:17px; }
+      .admin-shell .stat strong { font-size:19px; }
+      .admin-topbar-actions #adminLogout { font-size:10px; }
+    }
     @media (max-width: 700px) {
       .topbar-inner, .page, .footer-inner { width: min(100% - 28px, 1120px); }
       .topbar-inner { min-height: 68px; }
@@ -229,6 +345,7 @@
       .stat strong { font-size: 20px; }
       .candidate-form-grid { grid-template-columns: 1fr; }
       .candidate-form-grid .full { grid-column: auto; }
+      .qualification-grid, .public-qualification-grid { grid-template-columns: 1fr; }
       .view-toolbar { align-items: flex-start; }
       .footer-inner { flex-direction: column; }
       .story-highlights { grid-template-columns: 1fr; }
@@ -282,8 +399,20 @@
             </div>
             <button class="btn btn-primary wide" type="submit">Continue to student portal</button>
           </form>
-          <p class="fine-print">One ballot per matriculation number on this browser. Your vote is recorded locally in this prototype.</p>
+          <p class="fine-print">One ballot per matriculation number. Election data is shared through this server.</p>
+          <button class="btn btn-outline wide" id="openQualificationLists" type="button" style="margin-top:12px">View qualified and disqualified students</button>
         </article>
+      </div>
+    </section>
+
+    <section class="view" id="qualificationView">
+      <div class="view-toolbar">
+        <div><h2>Student qualification list</h2><p class="subtle">Public names and photos for election screening</p></div>
+        <button class="btn btn-outline btn-small" data-home>Back to portal</button>
+      </div>
+      <div class="portal-card">
+        <div class="public-qualification-grid" id="publicQualificationLists"></div>
+        <div class="qualification-actions"><button class="btn btn-primary" id="downloadPublicQualification" type="button">Download public list</button></div>
       </div>
     </section>
 
@@ -321,24 +450,70 @@
     </section>
 
     <section class="view" id="adminView">
-      <div class="view-toolbar">
-        <div><h2>Election administration</h2><p class="subtle">Candidate registry, election controls and ballot tally.</p></div>
-        <div class="admin-login-toolbar-actions">
-          <details class="admin-menu">
-            <summary aria-label="More administrator options" title="More options">⋮</summary>
-            <div class="admin-menu-list">
-              <button type="button" data-admin-feature="results">Election results</button>
-              <button type="button" data-admin-feature="chat">Reply to students</button>
-              <button type="button" data-admin-feature="story">Our Story</button>
+      <div class="admin-shell" id="adminShell">
+        <aside class="admin-sidebar">
+          <div class="admin-sidebar-brand">
+            <div class="seal"><img src="assets/economics-department-logo.jpg" alt=""></div>
+            <strong>DELTA STATE UNIVERSITY</strong><span>...Knowledge for Development</span>
+          </div>
+          <div class="admin-sidebar-title">Economics Department<br>E-Voting Portal</div>
+          <nav class="admin-nav" aria-label="Administration navigation">
+            <button type="button" class="active" data-admin-scroll="adminDashboard"><span>⌂</span>Dashboard</button>
+            <button type="button" data-admin-scroll="positionsPanel"><span>▣</span>Manage Positions</button>
+            <button type="button" data-admin-scroll="candidateFormPanel"><span>♟</span>Manage Candidates</button>
+            <button type="button" data-admin-scroll="monitorElection"><span>▥</span>Monitor Election</button>
+            <button type="button" data-admin-scroll="monitorElection"><span>▶</span>Start / End Election</button>
+            <button type="button" data-admin-scroll="resultsPanel"><span>🏆</span>Election Results</button>
+            <button type="button" data-admin-scroll="eligibleStudentsPanel"><span>🎓</span>Students</button>
+            <button type="button" data-admin-scroll="qualificationPanel"><span>✓</span>Qualification Lists</button>
+            <button type="button" data-admin-scroll="settingsPanel"><span>⚙</span>Settings</button>
+            <button type="button" data-admin-scroll="activityPanel"><span>▤</span>Activity & Support</button>
+            <button type="button" id="adminSidebarLogout"><span>⇥</span>Logout</button>
+          </nav>
+          <div class="admin-profile"><strong>Administrator</strong><span>Super Administrator</span><span>● Online</span></div>
+        </aside>
+        <div class="admin-main">
+          <header class="admin-topbar">
+            <div class="admin-topbar-title">
+              <button class="btn btn-outline btn-small admin-sidebar-toggle" id="adminSidebarToggle" type="button" aria-label="Toggle navigation">☰</button>
+              <div><strong>DELSU Economics Department</strong><span>E-Voting Portal</span></div>
             </div>
-          </details>
-          <button class="btn btn-outline btn-small" id="adminLogout">Sign out</button>
-        </div>
-      </div>
-      <div class="stats-grid" id="adminStats"></div>
+            <div class="admin-topbar-actions">
+              <details class="admin-menu">
+                <summary aria-label="More administrator options" title="More options">⋮</summary>
+                <div class="admin-menu-list">
+                  <button type="button" data-admin-feature="results">Election results</button>
+                  <button type="button" data-admin-feature="chat">Reply to students</button>
+                  <button type="button" data-admin-feature="story">Our Story</button>
+                </div>
+              </details>
+              <button class="btn btn-outline btn-small" id="adminLogout">Admin · Sign out</button>
+            </div>
+          </header>
+          <div id="adminDashboard" class="admin-section-anchor">
+            <section class="admin-welcome">
+              <div><h1>👋 Welcome, Admin!</h1><p>Manage the election process efficiently and transparently.</p><div class="admin-welcome-date"><span>▣</span><span id="adminCurrentDate"></span></div></div>
+              <div class="admin-countdown"><span id="countdownLabel">Election timer</span><strong id="electionCountdown">Not started</strong></div>
+            </section>
+          </div>
+          <div class="stats-grid" id="adminStats"></div>
+          <div class="admin-overview-grid">
+            <section class="admin-overview-card"><h3>▥ &nbsp;Election Overview</h3><div class="admin-overview-body"><div class="turnout-wrap"><div class="turnout-ring" id="turnoutRing"><div><strong id="turnoutPercent">0%</strong><span>Turnout</span></div></div><div class="turnout-copy"><div>Votes cast <strong id="overviewVotes">0</strong></div><div>Not voted <strong id="overviewNotVoted">0</strong></div><div>Total students <strong id="overviewStudents">0</strong></div></div></div></div></section>
+            <section class="admin-overview-card"><h3>★ &nbsp;Positions</h3><div class="admin-overview-body"><div id="overviewPositions"></div><button class="btn btn-outline btn-small wide" type="button" data-admin-scroll="positionsPanel">View all positions →</button></div></section>
+            <section class="admin-overview-card" id="activityPanel"><h3>◷ &nbsp;Election Activity</h3><div class="admin-overview-body"><div class="overview-position"><span>●</span><strong id="activityElectionState">Election has not started</strong></div><div class="overview-position"><span>▣</span><span id="activityBallots">No ballots recorded</span></div><div class="overview-position"><span>♟</span><span id="activityCandidateTotal">No candidates registered</span></div><div class="overview-position"><span>◷</span><span>Results appear after voting ends</span></div></div></section>
+          </div>
+          <section class="admin-overview-card" id="monitorElection">
+            <h3>⚡ &nbsp;Quick Actions & Election Controls</h3>
+            <div class="admin-overview-body">
+              <div class="admin-duration-control"><label for="electionDuration">Duration</label><select id="electionDuration"><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">24 hours</option><option value="48">48 hours</option></select></div>
+              <div class="admin-quick-actions"><button class="btn btn-primary" type="button" data-admin-action="start">▶ Start Election</button><button class="btn btn-danger" type="button" data-admin-action="stop">■ End Election</button><button class="btn btn-outline" type="button" data-admin-scroll="positionsPanel">▣ Manage Positions</button><button class="btn btn-outline" type="button" data-admin-scroll="resultsPanel">🏆 View Results</button></div>
+              <div class="admin-status-panel"><span>Database connection <strong>Online</strong></span><span>Server status <strong>Running</strong></span><span>Election status <strong id="dashboardElectionStatus">Not started</strong></span></div>
+            </div>
+          </section>
+          <h2 class="admin-section-title">Election Administration</h2>
       <div class="admin-columns">
         <div>
-          <section class="panel">
+          <section class="panel" hidden>
             <div class="panel-title"><div><h3>Election controls</h3><p>Start only after candidates are confirmed for every position.</p></div><span class="status" id="adminStatus">Not started</span></div>
             <div class="election-controls">
               <button class="btn btn-primary" id="startElection" type="button">Start election</button>
@@ -346,7 +521,7 @@
               <button class="btn btn-outline" id="resetDemo" type="button">Reset demo data</button>
             </div>
           </section>
-          <section class="panel">
+          <section class="panel" id="candidateFormPanel">
             <div class="panel-title"><div><h3>Add a candidate</h3><p>Enter the candidate's details and optional portrait.</p></div></div>
             <form id="candidateForm" class="candidate-form-grid">
               <div class="field full"><label for="candidateName">Candidate name</label><input id="candidateName" required maxlength="80" placeholder="Full name"></div>
@@ -362,19 +537,19 @@
             </form>
             <p class="fine-print" id="candidateFormLockNote" role="status"></p>
           </section>
-          <section class="panel">
+          <section class="panel" id="brandingPanel">
             <div class="panel-title"><div><h3>Candidate and ballot background photo</h3><p>Choose an image to show faintly behind the candidate list and student ballot.</p></div></div>
             <label class="file-label">Choose background photo<input id="brandingUpload" type="file" accept="image/*"></label>
             <button class="btn btn-outline btn-small" id="removeBranding" type="button" style="margin-left:7px">Remove background photo</button>
           </section>
-          <section class="panel">
-            <div class="panel-title"><div><h3>Positions</h3><p id="positionCount">0 / 10 positions. Add or rename one position at a time; other positions and their candidates stay unchanged.</p></div></div>
+          <section class="panel admin-section-anchor" id="positionsPanel">
+            <div class="panel-title"><div><h3>Positions</h3><p id="positionCount">0 / 20 positions. Add or rename one position at a time; other positions and their candidates stay unchanged.</p></div></div>
             <form id="positionForm" class="inline-form"><input id="positionName" maxlength="60" placeholder="e.g. Chief Librarian" required><button class="btn btn-outline" type="submit">Add position</button></form>
             <div id="positionList" class="candidate-list" style="margin-top:11px"></div>
-            <p class="save-state" id="positionSaveState">Changes are saved automatically on this browser.</p>
+            <p class="save-state" id="positionSaveState">Changes are saved to the shared election server.</p>
           </section>
-          <section class="panel">
-            <div class="panel-title"><div><h3>Eligible student matric numbers</h3><p id="eligibleCount">0 / 1,000 approved matric numbers</p><p>Only numbers entered here can sign in on this browser. Add one number per line before starting voting; entries are not checked against DELSU records.</p></div></div>
+          <section class="panel admin-section-anchor" id="eligibleStudentsPanel">
+            <div class="panel-title"><div><h3>Eligible student matric numbers</h3><p id="eligibleCount">0 / 1,000 approved matric numbers</p><p>Only numbers entered here can sign in. Add one number per line before starting voting; entries are not checked against DELSU records.</p></div></div>
             <form id="eligibleForm">
               <div class="field"><label for="eligibleRosterPhoto">Choose a photo of the matriculation list</label><input id="eligibleRosterPhoto" type="file" accept="image/*"><p class="fine-print">Selecting a photo starts OCR automatically. The photo is processed in this browser and is not uploaded. Check every extracted number before approving voters.</p></div>
               <button class="btn btn-outline" id="extractRosterPhoto" type="button">Read matriculation numbers from photo</button>
@@ -387,11 +562,39 @@
           </section>
         </div>
         <div>
-          <section class="panel">
+          <section class="panel admin-section-anchor" id="candidateRegistryPanel">
             <div class="panel-title"><div><h3>Candidate registry</h3><p id="candidateCount">No candidates added</p></div></div>
             <div id="candidateList" class="candidate-list"></div>
             <button class="btn btn-primary wide" id="saveCandidateRegistry" type="button" style="margin-top:12px">Save all candidates</button>
             <p class="save-state" id="candidateSaveState">All saved candidates remain after refresh.</p>
+          </section>
+          <section class="panel" id="qualificationPanel">
+            <div class="panel-title"><div><h3>Qualified and disqualified students</h3><p>Add names and portraits for the public qualification list.</p></div></div>
+            <div class="qualification-grid">
+              <div class="qualification-column">
+                <h4>Qualified students</h4>
+                <form id="qualifiedStudentForm" class="qualification-form">
+                  <input id="qualifiedStudentName" type="text" maxlength="80" placeholder="Student full name" required>
+                  <input id="qualifiedStudentPhoto" type="file" accept="image/*">
+                  <input id="qualifiedStudentNote" type="text" maxlength="160" placeholder="Optional note">
+                  <button class="btn btn-primary btn-small" type="submit">Add qualified student</button>
+                </form>
+                <div id="qualifiedStudentList" class="candidate-list"></div>
+              </div>
+              <div class="qualification-column">
+                <h4>Disqualified students</h4>
+                <form id="disqualifiedStudentForm" class="qualification-form">
+                  <input id="disqualifiedStudentName" type="text" maxlength="80" placeholder="Student full name" required>
+                  <input id="disqualifiedStudentPhoto" type="file" accept="image/*">
+                  <input id="disqualifiedStudentNote" type="text" maxlength="160" placeholder="Reason or optional note">
+                  <button class="btn btn-danger btn-small" type="submit">Add disqualified student</button>
+                </form>
+                <div id="disqualifiedStudentList" class="candidate-list"></div>
+              </div>
+            </div>
+            <div class="qualification-actions">
+              <button class="btn btn-outline btn-small" id="downloadQualificationList" type="button">Download public list</button>
+            </div>
           </section>
           <section class="panel" id="resultsPanel">
             <div class="panel-title"><div><h3>Election results</h3><p>Vote totals and winning candidate for each position. Visible only to the administrator.</p></div></div>
@@ -406,8 +609,8 @@
               <button class="btn btn-primary" type="submit">Send</button>
             </form>
           </section>
-          <section class="panel">
-            <div class="panel-title"><div><h3>Admin password</h3><p>Change this browser's prototype password.</p></div></div>
+          <section class="panel admin-section-anchor" id="settingsPanel">
+            <div class="panel-title"><div><h3>Admin password</h3><p>Change the shared administrator password.</p></div></div>
             <form id="passwordForm">
               <div class="field"><label for="newPassword">New password (at least 10 characters)</label><input id="newPassword" type="password" minlength="10" autocomplete="new-password" required></div>
               <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="10" autocomplete="new-password" required></div>
@@ -416,9 +619,11 @@
           </section>
         </div>
       </div>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>DELSU · Economics Department Student Election Portal</span><span>Demo data is stored in this browser only.</span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>DELSU · Economics Department Student Election Portal</span><span>Election data is shared by this server.</span></div></footer>
   <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open live student support chat" title="Live chat support">💬</button>
   <aside class="chat-panel" id="chatPanel" aria-label="Student support chat" hidden>
     <div class="chat-header">
@@ -436,54 +641,104 @@
 
   <script>
     "use strict";
-    const STORAGE_KEY = "delsuEconomicsElectionDemo.v1";
-    const STORAGE_BACKUP_KEY = "delsuEconomicsElectionDemo.backup.v1";
     const CHAT_KEY = "delsuEconomicsElectionChat.v1";
     const DEFAULT_POSITIONS = [
-      "President", "Vice President", "General Secretary", "Assistant Secretary",
-      "Financial Secretary", "Treasurer", "Public Relations Officer", "Welfare Officer", "Chief Librarian"
+      "President", "Vice President", "Secretary General", "Assistant Secretary General",
+      "Director of Information", "Assistant Director of Information",
+      "Director of Welfare", "Assistant Director of Welfare",
+      "Director of Socials", "Assistant Director of Socials",
+      "Treasurer", "Director of Sports", "Assistant Director of Sports",
+      "Director of Academics", "Assistant Director of Academics",
+      "Financial Secretary", "Assistant Financial Secretary",
+      "Chief Librarian", "Assistant Chief Librarian"
     ];
     const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
     const initialData = () => ({
       positions: DEFAULT_POSITIONS.map(name => ({ id: newId(), name })),
       candidates: [],
       eligibleMatricNumbers: [],
+      qualifiedStudents: [],
+      disqualifiedStudents: [],
       ballots: [],
       voters: [],
       electionOpen: false,
+      electionDurationHours: 2,
+      electionEndsAt: "",
+      voteCounts: {},
+      voterCount: 0,
+      eligibleStudentCount: 0,
       adminPasswordHash: "",
       brandingImage: ""
     });
     let data;
     let adminAuthenticated = false;
+    let studentApiToken = "";
     let currentMatric = "";
     let activeChatThread = "";
     let toastTimer;
     let tesseractLoadPromise;
+    let adminApiToken = "";
+    localStorage.removeItem(CHAT_KEY);
 
     function loadData() {
-      let saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) saved = localStorage.getItem(STORAGE_BACKUP_KEY);
-      if (!saved) return initialData();
-      const parsed = JSON.parse(saved);
-      if (!parsed || !Array.isArray(parsed.positions) || !Array.isArray(parsed.candidates) || !Array.isArray(parsed.ballots) || !Array.isArray(parsed.voters)) {
-        throw new Error("Saved election data is invalid. Use Reset demo data after administrator sign-in.");
+      return initialData();
+    }
+    function expireAdminSession() {
+      adminAuthenticated = false;
+      adminApiToken = "";
+      data = initialData();
+      showView("adminLoginView");
+      notify("Your administrator session expired. Sign in again to continue.");
+    }
+    async function refreshSharedElection(showErrors = false) {
+      try {
+        const headers = { "Cache-Control": "no-store" };
+        if (adminAuthenticated && adminApiToken) headers.Authorization = `Bearer ${adminApiToken}`;
+        const response = await fetch("/api/election", { headers });
+        if (response.status === 401 && adminAuthenticated) {
+          expireAdminSession();
+          return false;
+        }
+        if (!response.ok) throw new Error("Could not reach the shared election server.");
+        const shared = await response.json();
+        if (shared && Array.isArray(shared.positions) && Array.isArray(shared.candidates)) {
+          const alreadyVoted = data ? data.alreadyVoted : false;
+          data = { ...shared, adminPasswordHash: "", alreadyVoted };
+          render();
+          renderPublicQualificationLists();
+          if (document.getElementById("studentView").classList.contains("active")) renderBallot();
+          return true;
+        }
+        throw new Error("Election server returned invalid shared data.");
+      } catch (error) {
+        if (showErrors) notify(error.message);
+        return false;
       }
-      if (!Array.isArray(parsed.eligibleMatricNumbers)) parsed.eligibleMatricNumbers = [];
-      return parsed;
     }
     function saveData() {
       const serialized = JSON.stringify(data);
-      try {
-        localStorage.setItem(STORAGE_KEY, serialized);
-        localStorage.setItem(STORAGE_BACKUP_KEY, serialized);
-        const saveState = document.getElementById("positionSaveState");
-        if (saveState) saveState.textContent = "Saved — names and positions remain after refresh.";
-        return true;
-      } catch (error) {
-        notify("Could not save: browser storage is full or unavailable.");
+      const saveState = document.getElementById("positionSaveState");
+      if (!adminApiToken) {
+        if (adminAuthenticated) {
+          notify("Your administrator session expired. Sign in again before saving changes.");
+          return false;
+        }
         return false;
       }
+      if (saveState) saveState.textContent = "Saving shared election data…";
+      fetch("/api/election", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminApiToken}` },
+        body: serialized
+      }).then(response => {
+        if (response.status === 401) {
+          expireAdminSession();
+          return;
+        }
+        if (!response.ok) throw new Error("Could not save shared election data. Sign in again if your administrator session expired.");
+        if (saveState) saveState.textContent = "Saved and shared with every administrator.";
+      }).catch(error => notify(error.message));
+      return true;
     }
     function loadTesseract() {
       if (window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -514,6 +769,34 @@
     }
     function saveChat(chat) {
       localStorage.setItem(CHAT_KEY, JSON.stringify(chat));
+      const latest = chat[chat.length - 1];
+      if (latest) {
+        fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...(adminApiToken ? { "Authorization": `Bearer ${adminApiToken}` } : {}) },
+          body: JSON.stringify(latest)
+        }).then(response => {
+          if (!response.ok) throw new Error("Could not share the chat message.");
+        }).catch(error => notify(error.message));
+      }
+    }
+    async function refreshSharedChat() {
+      try {
+        const headers = { "Cache-Control": "no-store" };
+        const threadId = chatIdentity().toUpperCase();
+        const url = adminAuthenticated && adminApiToken
+          ? "/api/chat"
+          : `/api/chat?threadId=${encodeURIComponent(threadId)}`;
+        if (adminAuthenticated && adminApiToken) headers.Authorization = `Bearer ${adminApiToken}`;
+        const response = await fetch(url, { headers });
+        if (!response.ok) return;
+        const sharedChat = await response.json();
+        if (Array.isArray(sharedChat)) {
+          localStorage.setItem(CHAT_KEY, JSON.stringify(sharedChat));
+          renderStudentChat();
+          if (adminAuthenticated) renderAdminChat();
+        }
+      } catch {}
     }
     function chatIdentity() {
       const identity = document.getElementById("chatIdentity").value.trim();
@@ -525,7 +808,7 @@
       const messages = loadChat().filter(message => message.threadId === threadId);
       const host = document.getElementById("chatMessages");
       if (!messages.length) {
-        host.innerHTML = '<div class="chat-empty">Send a message if you cannot log in or access the ballot. An administrator can reply from this browser.</div>';
+        host.innerHTML = '<div class="chat-empty">Send a message if you cannot log in or access the ballot. An administrator can reply through the shared portal.</div>';
         return;
       }
       host.innerHTML = messages.map(message => `
@@ -583,10 +866,11 @@
     }
     function showView(id) {
       document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === id));
+      document.body.classList.toggle("admin-mode", id === "adminView");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function updateStatus() {
-      const text = data.electionOpen ? "Election in progress" : (data.ballots.length ? "Election closed" : "Election not started");
+      const text = data.electionOpen ? "Election in progress" : ((data.ballots?.length || data.voterCount) ? "Election closed" : "Election not started");
       document.getElementById("publicStatus").textContent = text;
       document.getElementById("publicStatus").classList.toggle("open", data.electionOpen);
       const adminStatus = document.getElementById("adminStatus");
@@ -594,6 +878,10 @@
         adminStatus.textContent = text;
         adminStatus.classList.toggle("open", data.electionOpen);
       }
+      const dashboardStatus = document.getElementById("dashboardElectionStatus");
+      if (dashboardStatus) dashboardStatus.textContent = text;
+      const activityStatus = document.getElementById("activityElectionState");
+      if (activityStatus) activityStatus.textContent = text;
     }
     function applyBranding() {
       document.getElementById("artOverlay").style.backgroundImage = data.brandingImage
@@ -649,9 +937,9 @@
     }
     function renderPositions() {
       const list = document.getElementById("positionList");
-      document.getElementById("positionCount").textContent = `${data.positions.length} / 10 positions. Add or rename one position at a time; other positions and their candidates stay unchanged.`;
-      document.getElementById("positionName").disabled = data.electionOpen || data.ballots.length > 0 || data.positions.length >= 10;
-      document.querySelector("#positionForm button[type=submit]").disabled = data.electionOpen || data.ballots.length > 0 || data.positions.length >= 10;
+      document.getElementById("positionCount").textContent = `${data.positions.length} / 20 positions. Add or rename one position at a time; other positions and their candidates stay unchanged.`;
+      document.getElementById("positionName").disabled = data.electionOpen || data.ballots.length > 0 || data.positions.length >= 20;
+      document.querySelector("#positionForm button[type=submit]").disabled = data.electionOpen || data.ballots.length > 0 || data.positions.length >= 20;
       list.innerHTML = data.positions.length ? data.positions.map(position => {
         const count = data.candidates.filter(candidate => candidate.positionId === position.id).length;
         return `<div class="candidate-row" data-position-row="${escapeHtml(position.id)}"><div class="candidate-meta"><strong>${escapeHtml(position.name)}</strong><span>${count} candidate${count === 1 ? "" : "s"}</span></div><button class="btn btn-outline btn-small" type="button" data-edit-position="${escapeHtml(position.id)}" ${data.electionOpen || data.ballots.length ? "disabled" : ""}>Edit</button><button class="btn btn-outline btn-small" type="button" data-remove-position="${escapeHtml(position.id)}" ${data.electionOpen || data.ballots.length || data.positions.length <= 8 ? "disabled" : ""}>Remove</button></div>`;
@@ -709,8 +997,69 @@
         saveData(); render(); notify("Candidate removed.");
       }));
     }
+    function renderQualificationLists() {
+      const renderList = (students, hostId, status) => {
+        const host = document.getElementById(hostId);
+        host.innerHTML = students.length ? students.map(student => `
+          <div class="candidate-row qualification-card">
+            ${student.photo ? `<div class="avatar"><img src="${student.photo}" alt=""></div>` : `<div class="avatar">${escapeHtml(initials(student.name))}</div>`}
+            <div class="candidate-meta"><strong>${escapeHtml(student.name)}</strong><span>${escapeHtml(student.note || (status === "qualified" ? "Qualified student" : "Disqualified student"))}</span></div>
+            <button class="btn btn-outline btn-small" type="button" data-remove-qualification="${escapeHtml(status)}" data-qualification-id="${escapeHtml(student.id)}">Remove</button>
+          </div>`).join("") : `<div class="empty">No ${status} students have been added.</div>`;
+      };
+      renderList(data.qualifiedStudents, "qualifiedStudentList", "qualified");
+      renderList(data.disqualifiedStudents, "disqualifiedStudentList", "disqualified");
+
+      document.querySelectorAll("[data-remove-qualification]").forEach(button => button.addEventListener("click", () => {
+        const key = button.dataset.removeQualification === "qualified" ? "qualifiedStudents" : "disqualifiedStudents";
+        data[key] = data[key].filter(student => student.id !== button.dataset.qualificationId);
+        saveData(); render(); notify("Student removed from the public qualification list.");
+      }));
+    }
+    function qualificationCards(students, status) {
+      return students.length ? `<div class="public-qualification-list">${students.map(student => `
+        <article class="public-person-card">
+          ${student.photo
+            ? `<img class="public-person-photo" src="${student.photo}" alt="${escapeHtml(student.name)}">`
+            : `<div class="public-person-avatar">${escapeHtml(initials(student.name))}</div>`}
+          <strong>${escapeHtml(student.name)}</strong>
+          <span>${escapeHtml(student.note || (status === "qualified" ? "Qualified" : "Disqualified"))}</span>
+        </article>`).join("")}</div>` : '<div class="empty">No students listed.</div>';
+    }
+    function renderPublicQualificationLists() {
+      document.getElementById("publicQualificationLists").innerHTML = `
+        <section><h3 style="color:var(--navy);font-size:15px">Qualified students (${data.qualifiedStudents.length})</h3>${qualificationCards(data.qualifiedStudents, "qualified")}</section>
+        <section><h3 style="color:var(--navy);font-size:15px">Disqualified students (${data.disqualifiedStudents.length})</h3>${qualificationCards(data.disqualifiedStudents, "disqualified")}</section>`;
+    }
+    function downloadQualificationList() {
+      const studentHtml = (students, title, status) => `
+        <section class="list-section">
+          <h2>${title} (${students.length})</h2>
+          <div class="grid">${students.map(student => `
+            <article class="person">
+              ${student.photo
+                ? `<img src="${student.photo}" alt="${escapeHtml(student.name)}">`
+                : `<div class="initials">${escapeHtml(initials(student.name))}</div>`}
+              <strong>${escapeHtml(student.name)}</strong>
+              <span>${escapeHtml(student.note || (status === "qualified" ? "Qualified" : "Disqualified"))}</span>
+            </article>`).join("") || '<p class="empty">No students listed.</p>'}
+          </div>
+        </section>`;
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>Student Qualification List</title>
+        <style>body{font-family:Arial,sans-serif;margin:32px;color:#102b46}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}.person{border:1px solid #dbe4ea;border-radius:10px;text-align:center;overflow:hidden}.person img{width:100%;height:220px;object-fit:cover}.initials{height:220px;display:grid;place-items:center;background:#edf3f6;font-size:48px;font-weight:800}.person strong{display:block;padding:10px 8px 4px}.person span{display:block;padding:0 8px 12px;color:#667785}.list-section{margin-bottom:28px}@media print{body{margin:12mm}.person{break-inside:avoid}}</style></head>
+        <body><h1>Economics Department Student Qualification List</h1>${studentHtml(data.qualifiedStudents, "Qualified Students", "qualified")}${studentHtml(data.disqualifiedStudents, "Disqualified Students", "disqualified")}</body></html>`;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "economics-student-qualification-list.html";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
     function tally(candidateId) {
-      return data.ballots.filter(ballot => ballot.candidateId === candidateId).length;
+      return data.voteCounts?.[candidateId] ?? (data.ballots || []).filter(ballot => ballot.candidateId === candidateId).length;
     }
     function renderResults() {
       const results = document.getElementById("results");
@@ -741,19 +1090,65 @@
       }
     }
     function renderStats() {
-      const voters = new Set(data.ballots.map(ballot => ballot.matric)).size;
-      const totalSeats = data.positions.length;
-      const ballotCount = totalSeats ? Math.floor(data.ballots.length / totalSeats) : 0;
+      const voters = Array.isArray(data.voters) ? new Set(data.voters).size : (data.voterCount || 0);
+      const eligibleCount = Array.isArray(data.eligibleMatricNumbers) ? data.eligibleMatricNumbers.length : (data.eligibleStudentCount || 0);
+      const turnout = eligibleCount
+        ? Math.min(100, Math.round((voters / eligibleCount) * 100))
+        : 0;
+      const duration = document.getElementById("electionDuration");
+      if (duration) {
+        if (Number.isFinite(data.electionDurationHours)) duration.value = String(data.electionDurationHours);
+        duration.disabled = data.electionOpen;
+      }
       document.getElementById("adminStats").innerHTML = `
-        <div class="stat"><span>Unique student ballots</span><strong>${voters}</strong></div>
-        <div class="stat"><span>Positions</span><strong>${totalSeats}</strong></div>
-        <div class="stat"><span>Registered candidates</span><strong>${data.candidates.length}</strong></div>
-        <div class="stat"><span>Eligible students</span><strong>${data.eligibleMatricNumbers.length}</strong></div>`;
-      return ballotCount;
+        <div class="stat"><span class="stat-icon">♟</span><div><span>Registered Students</span><strong>${eligibleCount.toLocaleString()}</strong></div></div>
+        <div class="stat"><span class="stat-icon">▣</span><div><span>Votes Cast</span><strong>${voters.toLocaleString()}</strong></div></div>
+        <div class="stat"><span class="stat-icon">🏆</span><div><span>Positions</span><strong>${data.positions.length}</strong></div></div>
+        <div class="stat"><span class="stat-icon">◷</span><div><span>Election Status</span><strong>${data.electionOpen ? "ONGOING" : (data.ballots?.length || data.voterCount) ? "CLOSED" : "NOT STARTED"}</strong></div></div>`;
+      document.getElementById("turnoutPercent").textContent = `${turnout}%`;
+      document.getElementById("turnoutRing").style.setProperty("--turnout", `${turnout}%`);
+      document.getElementById("overviewVotes").textContent = voters.toLocaleString();
+      document.getElementById("overviewNotVoted").textContent = Math.max(0, eligibleCount - voters).toLocaleString();
+      document.getElementById("overviewStudents").textContent = eligibleCount.toLocaleString();
+      document.getElementById("overviewPositions").innerHTML = data.positions.slice(0, 5).map(position =>
+        `<div class="overview-position"><span>♟</span><strong>${escapeHtml(position.name)}</strong><span>Active</span></div>`
+      ).join("") || '<div class="empty">No positions yet.</div>';
+      document.getElementById("activityBallots").textContent = `${voters} student${voters === 1 ? "" : "s"} voted`;
+      document.getElementById("activityCandidateTotal").textContent = `${data.candidates.length} candidate${data.candidates.length === 1 ? "" : "s"} registered`;
+      document.getElementById("adminCurrentDate").textContent = new Date().toLocaleString([], {
+        weekday: "long", month: "long", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      updateElectionCountdown();
+    }
+    function updateElectionCountdown() {
+      const countdown = document.getElementById("electionCountdown");
+      const label = document.getElementById("countdownLabel");
+      if (!countdown || !label) return;
+      const end = Date.parse(data.electionEndsAt || "");
+      if (!data.electionOpen || !Number.isFinite(end)) {
+        countdown.textContent = data.electionOpen ? "Timer unavailable" : "Not started";
+        label.textContent = data.electionOpen ? "Election timer" : "Election timer";
+        return;
+      }
+      const remaining = end - Date.now();
+      if (remaining <= 0) {
+        data.electionOpen = false;
+        data.electionEndsAt = "";
+        saveData();
+        render();
+        notify("Election time has ended. Voting is now closed.");
+        return;
+      }
+      const totalSeconds = Math.floor(remaining / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      countdown.textContent = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      label.textContent = "Time remaining";
     }
     function renderBallot() {
       const host = document.getElementById("ballotPositions");
-      const alreadyVoted = data.voters.includes(currentMatric);
+      const alreadyVoted = Boolean(data.alreadyVoted || (data.voters || []).includes(currentMatric));
       const submit = document.querySelector("#ballotForm button[type=submit]");
       document.getElementById("studentViewTitle").textContent = data.electionOpen && !alreadyVoted ? "Your ballot" : "Election preview";
       if (!data.positions.length) {
@@ -765,14 +1160,14 @@
         data.candidates.some(candidate => candidate.positionId === position.id)
       );
       const notice = alreadyVoted
-        ? `<div class="empty">A ballot has already been submitted for this matriculation number in this browser. You can still review the candidate information and current demo vote counts.</div>`
+        ? `<div class="empty">A ballot has already been submitted for this matriculation number. You can still review the candidate information and current vote counts.</div>`
         : data.electionOpen
           ? ""
           : `<div class="empty">Voting has not started yet. You can preview the positions, candidates and current demo vote counts; voting choices are disabled until the administrator opens the election.</div>`;
       submit.disabled = !canVote;
       host.innerHTML = `${notice}${data.positions.map(position => {
         const candidates = data.candidates.filter(candidate => candidate.positionId === position.id);
-        return `<section class="position-card"><div class="position-header"><h3>${escapeHtml(position.name)}</h3><span>${candidates.length} candidate${candidates.length === 1 ? "" : "s"}</span></div>${candidates.length ? candidates.map(candidate => `<label class="ballot-candidate">${avatar(candidate)}<span class="ballot-copy"><strong>${escapeHtml(candidate.name)}</strong>${candidate.manifesto ? `<span class="manifesto">${escapeHtml(candidate.manifesto)}</span>` : ""}<span class="live-count">Current demo votes: ${tally(candidate.id)}</span></span><input type="radio" name="position-${escapeHtml(position.id)}" value="${escapeHtml(candidate.id)}" aria-label="Vote for ${escapeHtml(candidate.name)}" ${canVote ? "" : "disabled"}></label>`).join("") : `<div class="empty" style="margin-top:10px">No candidates have been registered for this position.</div>`}</section>`;
+        return `<section class="position-card"><div class="position-header"><h3>${escapeHtml(position.name)}</h3><span>${candidates.length} candidate${candidates.length === 1 ? "" : "s"}</span></div>${candidates.length ? candidates.map(candidate => `<label class="ballot-candidate">${avatar(candidate)}<span class="ballot-copy"><strong>${escapeHtml(candidate.name)}</strong>${candidate.manifesto ? `<span class="manifesto">${escapeHtml(candidate.manifesto)}</span>` : ""}<span class="live-count">Current votes: ${tally(candidate.id)}</span></span><input type="radio" name="position-${escapeHtml(position.id)}" value="${escapeHtml(candidate.id)}" aria-label="Vote for ${escapeHtml(candidate.name)}" ${canVote ? "" : "disabled"}></label>`).join("") : `<div class="empty" style="margin-top:10px">No candidates have been registered for this position.</div>`}</section>`;
       }).join("")}`;
     }
     function render() {
@@ -780,14 +1175,14 @@
       renderStats();
       if (adminAuthenticated) {
         renderPositionSelect(); renderPositions(); renderCandidates(); renderResults();
-        renderEligibleStudents(); renderAdminChat();
+        renderEligibleStudents(); renderAdminChat(); renderQualificationLists();
         const candidateFormLocked = data.electionOpen || data.ballots.length > 0;
         document.querySelectorAll("#candidateForm input, #candidateForm select, #candidateForm textarea, #candidateForm button")
           .forEach(control => { control.disabled = candidateFormLocked; });
         document.getElementById("candidateFormLockNote").textContent = candidateFormLocked
           ? "Candidate details and photos are locked once voting opens or a ballot is recorded."
           : "";
-        if (data.positions.length >= 10) {
+        if (data.positions.length >= 20) {
           document.querySelectorAll("#positionForm input, #positionForm button").forEach(control => { control.disabled = true; });
         }
       }
@@ -799,14 +1194,16 @@
       return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
     }
     function updateAdminLogin() {
-      const firstSetup = !data.adminPasswordHash;
-      document.getElementById("adminLoginTitle").textContent = firstSetup ? "Create administrator password" : "Administrator sign in";
-      document.getElementById("adminLoginDescription").textContent = firstSetup ? "Set a password for this browser's election demo." : "Restricted access for election administrators.";
-      document.getElementById("adminLoginButton").textContent = firstSetup ? "Set password and continue" : "Sign in";
-      document.getElementById("adminPassword").autocomplete = firstSetup ? "new-password" : "current-password";
-      document.getElementById("adminLoginNote").textContent = firstSetup
-        ? "Use at least 10 characters. This password is stored as a browser-side hash and is not secure for a real election."
-        : "This prototype stores the admin password only in this browser and is not secure for a real election.";
+      fetch("/api/admin/status").then(response => response.json()).then(status => {
+        const firstSetup = !status.configured;
+        document.getElementById("adminLoginTitle").textContent = firstSetup ? "Create shared administrator password" : "Administrator sign in";
+        document.getElementById("adminLoginDescription").textContent = firstSetup ? "Set the shared password for this election." : "Restricted access for election administrators.";
+        document.getElementById("adminLoginButton").textContent = firstSetup ? "Set password and continue" : "Sign in";
+        document.getElementById("adminPassword").autocomplete = firstSetup ? "new-password" : "current-password";
+        document.getElementById("adminLoginNote").textContent = firstSetup
+          ? "Use at least 10 characters. The password protects shared administrator access."
+          : "Use the shared administrator password to view and edit election data.";
+      }).catch(() => {});
     }
     function openAdminFeature(feature) {
       document.querySelector(".admin-menu").open = false;
@@ -849,30 +1246,56 @@
       return canvas.toDataURL("image/jpeg", .82);
     }
 
-    document.getElementById("studentLoginForm").addEventListener("submit", event => {
+    document.getElementById("studentLoginForm").addEventListener("submit", async event => {
       event.preventDefault();
-      currentMatric = document.getElementById("matricInput").value.trim().toUpperCase();
-      if (!currentMatric) return notify("Enter your matriculation number.");
-      if (!data.eligibleMatricNumbers.includes(currentMatric)) return notify("This matriculation number is not on the approved voter roster. Contact the election administrator.");
-      document.getElementById("studentGreeting").textContent = `Signed in as ${currentMatric}`;
-      document.getElementById("chatIdentity").value = currentMatric;
-      renderStudentChat();
-      renderBallot(); showView("studentView");
+      const matric = document.getElementById("matricInput").value.trim().toUpperCase();
+      if (!matric) return notify("Enter your matriculation number.");
+      try {
+        const response = await fetch("/api/student/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ matric })
+        });
+        const result = await response.json();
+        if (!response.ok) return notify(result.error || "Could not verify this matriculation number.");
+        currentMatric = matric;
+        studentApiToken = result.token;
+        data.alreadyVoted = result.alreadyVoted;
+        document.getElementById("studentGreeting").textContent = `Signed in as ${currentMatric}`;
+        document.getElementById("chatIdentity").value = currentMatric;
+        await refreshSharedChat();
+        renderStudentChat();
+        renderBallot();
+        showView("studentView");
+      } catch {
+        notify("Could not reach the election server. Check your connection and try again.");
+      }
     });
-    document.getElementById("ballotForm").addEventListener("submit", event => {
+    document.getElementById("ballotForm").addEventListener("submit", async event => {
       event.preventDefault();
-      if (!data.electionOpen || !currentMatric) return notify("Voting is not currently available.");
-      if (data.voters.includes(currentMatric)) return notify("A ballot has already been submitted for this number.");
+      if (!data.electionOpen || !currentMatric || !studentApiToken) return notify("Voting is not currently available.");
+      if (data.alreadyVoted || (data.voters || []).includes(currentMatric)) return notify("A ballot has already been submitted for this number.");
       const choices = data.positions.map(position => {
         const selected = document.querySelector(`input[name="position-${CSS.escape(position.id)}"]:checked`);
-        return selected ? { positionId: position.id, candidateId: selected.value, matric: currentMatric } : null;
+        return selected ? { positionId: position.id, candidateId: selected.value } : null;
       });
       if (choices.some(choice => !choice)) return notify("Select one candidate for every position before submitting.");
-      if (!window.confirm("Submit your ballot? Your selections cannot be changed in this prototype.")) return;
-      data.ballots.push(...choices);
-      data.voters.push(currentMatric);
-      saveData(); renderBallot(); render();
-      notify("Ballot submitted on this device. Thank you for voting.");
+      if (!window.confirm("Submit your ballot? Your selections cannot be changed after submission.")) return;
+      try {
+        const response = await fetch("/api/student/ballot", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${studentApiToken}` },
+          body: JSON.stringify({ choices })
+        });
+        const result = await response.json();
+        if (!response.ok) return notify(result.error || "Could not submit your ballot.");
+        data.alreadyVoted = true;
+        await refreshSharedElection();
+        renderBallot();
+        notify("Ballot submitted and securely recorded. Thank you for voting.");
+      } catch {
+        notify("Could not reach the election server. Your ballot was not confirmed; try again.");
+      }
     });
     document.getElementById("adminEntry").addEventListener("click", () => {
       updateAdminLogin(); showView("adminLoginView");
@@ -883,6 +1306,7 @@
     document.getElementById("chatLauncher").addEventListener("click", () => {
       document.getElementById("chatPanel").hidden = false;
       if (currentMatric) document.getElementById("chatIdentity").value = currentMatric;
+      refreshSharedChat();
       renderStudentChat();
       document.getElementById("chatStudentInput").focus();
     });
@@ -918,22 +1342,55 @@
     document.getElementById("adminLoginForm").addEventListener("submit", async event => {
       event.preventDefault();
       const password = document.getElementById("adminPassword").value;
-      if (password.length < 10 && !data.adminPasswordHash) return notify("Choose a password with at least 10 characters.");
-      const hash = await hashPassword(password);
-      if (!data.adminPasswordHash) {
-        data.adminPasswordHash = hash;
-        saveData();
-      } else if (hash !== data.adminPasswordHash) {
-        return notify("Incorrect administrator password.");
+      if (password.length < 10) return notify("Choose or enter a password with at least 10 characters.");
+      try {
+        const statusResponse = await fetch("/api/admin/status");
+        const status = await statusResponse.json();
+        const endpoint = status.configured ? "/api/admin/login" : "/api/admin/setup";
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+        const result = await response.json();
+        if (!response.ok) return notify(result.error || "Administrator sign-in failed.");
+        adminApiToken = result.token;
+        adminAuthenticated = true;
+        if (!(await refreshSharedElection(true))) {
+          adminAuthenticated = false;
+          adminApiToken = "";
+          return;
+        }
+        document.getElementById("adminPassword").value = "";
+        updateAdminLogin();
+        render();
+        showView("adminView");
+        notify(status.configured ? "Signed in. Shared election data loaded." : "Administrator password created and shared.");
+      } catch (error) {
+        notify(error.message || "Could not reach the shared administrator server.");
       }
-      adminAuthenticated = true;
-      document.getElementById("adminPassword").value = "";
-      render();
-      showView("adminView");
     });
     document.getElementById("adminLogout").addEventListener("click", () => {
-      adminAuthenticated = false; showView("homeView");
+      adminAuthenticated = false;
+      adminApiToken = "";
+      showView("homeView");
+      refreshSharedElection();
+      refreshSharedChat();
     });
+    document.getElementById("adminSidebarLogout").addEventListener("click", () => document.getElementById("adminLogout").click());
+    document.getElementById("adminSidebarToggle").addEventListener("click", () => {
+      document.getElementById("adminShell").classList.toggle("sidebar-open");
+    });
+    document.querySelectorAll("[data-admin-scroll]").forEach(button => button.addEventListener("click", () => {
+      const target = document.getElementById(button.dataset.adminScroll);
+      if (!target) return notify("Could not find that dashboard section.");
+      document.getElementById("adminShell").classList.remove("sidebar-open");
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelectorAll(".admin-nav button").forEach(navButton => navButton.classList.toggle("active", navButton === button));
+    }));
+    document.querySelectorAll("[data-admin-action]").forEach(button => button.addEventListener("click", () => {
+      document.getElementById(button.dataset.adminAction === "start" ? "startElection" : "stopElection").click();
+    }));
     document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => {
       showView("homeView");
     }));
@@ -964,10 +1421,38 @@
         notify(error.message);
       }
     });
+    async function addQualificationStudent(event, status) {
+      event.preventDefault();
+      if (!adminAuthenticated) return notify("Sign in as an administrator.");
+      const prefix = status === "qualified" ? "qualified" : "disqualified";
+      const name = document.getElementById(`${prefix}StudentName`).value.trim();
+      const note = document.getElementById(`${prefix}StudentNote`).value.trim();
+      if (!name) return notify("Enter the student's full name.");
+      try {
+        const file = document.getElementById(`${prefix}StudentPhoto`).files[0];
+        const photo = file ? await readImage(file, 500, 12 * 1024 * 1024) : "";
+        const key = status === "qualified" ? "qualifiedStudents" : "disqualifiedStudents";
+        data[key].push({ id: newId(), name, note, photo });
+        saveData();
+        event.target.reset();
+        render();
+        notify(`${status === "qualified" ? "Qualified" : "Disqualified"} student added.`);
+      } catch (error) {
+        notify(error.message);
+      }
+    }
+    document.getElementById("qualifiedStudentForm").addEventListener("submit", event => addQualificationStudent(event, "qualified"));
+    document.getElementById("disqualifiedStudentForm").addEventListener("submit", event => addQualificationStudent(event, "disqualified"));
+    document.getElementById("downloadQualificationList").addEventListener("click", downloadQualificationList);
+    document.getElementById("downloadPublicQualification").addEventListener("click", downloadQualificationList);
+    document.getElementById("openQualificationLists").addEventListener("click", () => {
+      renderPublicQualificationLists();
+      showView("qualificationView");
+    });
     document.getElementById("positionForm").addEventListener("submit", event => {
       event.preventDefault();
       if (!adminAuthenticated || data.electionOpen || data.ballots.length) return notify("Positions cannot be changed while voting is open or after a ballot is recorded.");
-      if (data.positions.length >= 10) return notify("A maximum of ten positions is allowed.");
+      if (data.positions.length >= 20) return notify("A maximum of twenty positions is allowed.");
       const name = document.getElementById("positionName").value.trim();
       if (!name) return notify("Enter a position name.");
       if (data.positions.some(position => position.name.toLowerCase() === name.toLowerCase())) return notify("That position already exists.");
@@ -1049,25 +1534,43 @@
     });
     document.getElementById("startElection").addEventListener("click", () => {
       if (!adminAuthenticated) return notify("Sign in as an administrator.");
+      if (data.electionOpen) return notify("The election is already in progress.");
       if (data.ballots.length) return notify("This election already has recorded ballots. Reset demo data before starting a new election.");
       if (!data.positions.length) return notify("Add at least one position first.");
-      if (data.positions.length < 8 || data.positions.length > 10) return notify("Configure between eight and ten positions before starting.");
+      if (data.positions.length < 8 || data.positions.length > 20) return notify("Configure between eight and twenty positions before starting.");
       if (!data.eligibleMatricNumbers.length) return notify("Add approved student matriculation numbers before starting voting.");
       if (data.eligibleMatricNumbers.length > 1000) return notify("The voter roster exceeds the 1,000-student limit. Remove extra numbers before starting.");
       const uncovered = data.positions.filter(position => !data.candidates.some(candidate => candidate.positionId === position.id));
       if (uncovered.length) return notify(`Add at least one candidate for: ${uncovered.map(position => position.name).join(", ")}.`);
-      if (!window.confirm("Start voting now? Students will be able to submit ballots.")) return;
-      data.electionOpen = true; saveData(); render(); notify("Election started.");
+      const durationHours = Number(document.getElementById("electionDuration").value);
+      if (!Number.isInteger(durationHours) || durationHours < 1 || durationHours > 48) return notify("Choose an election duration between 1 and 48 hours.");
+      if (!window.confirm(`Start voting for ${durationHours} hours? Students will be able to submit ballots until the timer ends.`)) return;
+      data.electionOpen = true;
+      data.electionDurationHours = durationHours;
+      data.electionEndsAt = new Date(Date.now() + durationHours * 60 * 60 * 1000).toISOString();
+      saveData(); render(); notify(`Election started. Voting will automatically close in ${durationHours} hours.`);
     });
     document.getElementById("stopElection").addEventListener("click", () => {
       if (!adminAuthenticated) return notify("Sign in as an administrator.");
       if (!data.electionOpen) return notify("The election is already stopped.");
       if (!window.confirm("Stop voting now? Students will no longer be able to submit ballots.")) return;
-      data.electionOpen = false; saveData(); render(); notify("Election stopped.");
+      data.electionOpen = false; data.electionEndsAt = ""; saveData(); render(); notify("Election stopped.");
     });
     document.getElementById("resetDemo").addEventListener("click", () => {
-      if (!adminAuthenticated || !window.confirm("Permanently clear this browser's candidates, ballots, results, artwork and admin password?")) return;
-      data = initialData(); saveData(); render(); updateAdminLogin(); notify("Demo data reset. Set a new password at the next admin sign-in.");
+      if (!adminAuthenticated || !window.confirm("Permanently clear the shared election candidates, ballots, results and artwork?")) return;
+      const resetData = initialData();
+      fetch("/api/admin/reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminApiToken}` },
+        body: JSON.stringify({ initialData: resetData })
+      }).then(async response => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not reset the shared election.");
+        await refreshSharedElection(true);
+        render();
+        updateAdminLogin();
+        notify("Shared demo data reset.");
+      }).catch(error => notify(error.message));
     });
     document.getElementById("brandingUpload").addEventListener("change", async event => {
       try {
@@ -1098,13 +1601,33 @@
       const confirm = document.getElementById("confirmPassword").value;
       if (password.length < 10) return notify("Choose a password with at least 10 characters.");
       if (password !== confirm) return notify("The password entries do not match.");
-      data.adminPasswordHash = await hashPassword(password);
-      saveData(); event.target.reset(); notify("Administrator password updated for this browser.");
+      try {
+        const response = await fetch("/api/admin/password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminApiToken}` },
+          body: JSON.stringify({ password, confirm })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not update the administrator password.");
+        event.target.reset();
+        notify("Shared administrator password updated. All administrators must use the new password.");
+      } catch (error) {
+        notify(error.message);
+      }
     });
     try {
       data = loadData();
       render();
+      renderPublicQualificationLists();
       renderStudentChat();
+      updateAdminLogin();
+      refreshSharedElection();
+      refreshSharedChat();
+      setInterval(() => {
+        refreshSharedElection();
+        refreshSharedChat();
+      }, 3000);
+      setInterval(updateElectionCountdown, 1000);
     } catch (error) {
       document.getElementById("homeView").insertAdjacentHTML("afterbegin", `<div class="prototype-note" role="alert">${escapeHtml(error.message)}</div>`);
     }
@@ -1112,12 +1635,6 @@
       if (event.key === CHAT_KEY) {
         renderStudentChat();
         if (adminAuthenticated) renderAdminChat();
-        return;
-      }
-      if (event.key === STORAGE_KEY && event.newValue) {
-        data = loadData();
-        render();
-        if (document.getElementById("studentView").classList.contains("active")) renderBallot();
       }
     });
   </script>
