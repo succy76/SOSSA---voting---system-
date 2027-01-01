@@ -384,6 +384,7 @@
     </section>
 
     <section class="view active" id="homeView" aria-label="Portal sign in">
+      <div class="prototype-note" role="note">Local-only mode: this browser does not share rosters or votes with students or administrators on other devices.</div>
       <div class="portal-grid">
         <article class="portal-card">
           <div class="card-heading"><div class="icon-box" aria-hidden="true">✓</div><div><h2>Login with your matriculation number to vote for your right candidate</h2><p>Sign in with your FSS matriculation number to access your ballot.</p></div></div>
@@ -399,7 +400,7 @@
             </div>
             <button class="btn btn-primary wide" type="submit">Continue to student portal</button>
           </form>
-          <p class="fine-print">One ballot per matriculation number. Election data is shared through this server.</p>
+          <p class="fine-print">Data and votes stay in this browser and do not sync to students or administrators on other devices.</p>
           <button class="btn btn-outline wide" id="openQualificationLists" type="button" style="margin-top:12px">View qualified and disqualified students</button>
         </article>
       </div>
@@ -419,6 +420,7 @@
     <section class="view" id="studentView">
       <div class="view-toolbar"><div><h2 id="studentViewTitle">Your ballot</h2><p class="subtle" id="studentGreeting"></p></div><button class="btn btn-outline btn-small" data-home>Exit</button></div>
       <div class="welcome-message">Great Delsuite, great brain! Vote right and vote wisely.</div>
+      <p class="fine-print">This ballot is saved only in the current browser and will not be received on another device.</p>
       <form id="ballotForm"><div class="positions" id="ballotPositions"></div><button class="btn btn-primary wide" style="margin-top:15px" type="submit">Review and submit ballot</button></form>
     </section>
 
@@ -507,7 +509,7 @@
             <div class="admin-overview-body">
               <div class="admin-duration-control"><label for="electionDuration">Duration</label><select id="electionDuration"><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">24 hours</option><option value="48">48 hours</option></select></div>
               <div class="admin-quick-actions"><button class="btn btn-primary" type="button" data-admin-action="start">▶ Start Election</button><button class="btn btn-danger" type="button" data-admin-action="stop">■ End Election</button><button class="btn btn-outline" type="button" data-admin-scroll="positionsPanel">▣ Manage Positions</button><button class="btn btn-outline" type="button" data-admin-scroll="resultsPanel">🏆 View Results</button></div>
-              <div class="admin-status-panel"><span>Database connection <strong>Online</strong></span><span>Server status <strong>Running</strong></span><span>Election status <strong id="dashboardElectionStatus">Not started</strong></span></div>
+              <div class="admin-status-panel"><span>Storage <strong>Browser only</strong></span><span>Sync <strong>Off</strong></span><span>Election status <strong id="dashboardElectionStatus">Not started</strong></span></div>
             </div>
           </section>
           <h2 class="admin-section-title">Election Administration</h2>
@@ -546,7 +548,7 @@
             <div class="panel-title"><div><h3>Positions</h3><p id="positionCount">0 / 20 positions. Add or rename one position at a time; other positions and their candidates stay unchanged.</p></div></div>
             <form id="positionForm" class="inline-form"><input id="positionName" maxlength="60" placeholder="e.g. Chief Librarian" required><button class="btn btn-outline" type="submit">Add position</button></form>
             <div id="positionList" class="candidate-list" style="margin-top:11px"></div>
-            <p class="save-state" id="positionSaveState">Changes are saved to the shared election server.</p>
+            <p class="save-state" id="positionSaveState">Changes are saved in this browser only.</p>
           </section>
           <section class="panel admin-section-anchor" id="eligibleStudentsPanel">
             <div class="panel-title"><div><h3>Eligible student matric numbers</h3><p id="eligibleCount">0 / 1,000 approved matric numbers</p><p>Only numbers entered here can sign in. Add one number per line before starting voting; entries are not checked against DELSU records.</p></div></div>
@@ -601,7 +603,7 @@
             <div id="results"></div>
           </section>
           <section class="panel" id="chatPanelAdmin">
-            <div class="panel-title"><div><h3>Student live chat</h3><p id="chatThreadCount">No active conversations</p></div></div>
+            <div class="panel-title"><div><h3>Local support chat</h3><p id="chatThreadCount">No active conversations in this browser</p></div></div>
             <div class="chat-inbox" id="chatInbox"></div>
             <div class="chat-admin-log" id="chatAdminLog"></div>
             <form id="chatAdminForm" class="chat-form" style="padding:10px 0 0;border-top:0">
@@ -610,7 +612,7 @@
             </form>
           </section>
           <section class="panel admin-section-anchor" id="settingsPanel">
-            <div class="panel-title"><div><h3>Admin password</h3><p>Change the shared administrator password.</p></div></div>
+            <div class="panel-title"><div><h3>Admin password</h3><p>Change the administrator password stored in this browser.</p></div></div>
             <form id="passwordForm">
               <div class="field"><label for="newPassword">New password (at least 10 characters)</label><input id="newPassword" type="password" minlength="10" autocomplete="new-password" required></div>
               <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" minlength="10" autocomplete="new-password" required></div>
@@ -623,11 +625,11 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>DELSU · Economics Department Student Election Portal</span><span>Election data is shared by this server.</span></div></footer>
-  <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open live student support chat" title="Live chat support">💬</button>
+  <footer class="footer"><div class="footer-inner"><span>DELSU · Economics Department Student Election Portal</span><span>Local browser mode · No cross-device sync</span></div></footer>
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Open local student support chat" title="Local support chat">💬</button>
   <aside class="chat-panel" id="chatPanel" aria-label="Student support chat" hidden>
     <div class="chat-header">
-      <div><strong>Election support</strong><span>Live chat with the administrator</span></div>
+      <div><strong>Election support</strong><span>Local messages in this browser</span></div>
       <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
     </div>
     <div class="chat-messages" id="chatMessages"></div>
@@ -641,6 +643,8 @@
 
   <script>
     "use strict";
+    const STORAGE_KEY = "delsuEconomicsElectionDemo.v1";
+    const STORAGE_BACKUP_KEY = "delsuEconomicsElectionDemo.backup.v1";
     const CHAT_KEY = "delsuEconomicsElectionChat.v1";
     const DEFAULT_POSITIONS = [
       "President", "Vice President", "Secretary General", "Assistant Secretary General",
@@ -672,73 +676,51 @@
     });
     let data;
     let adminAuthenticated = false;
-    let studentApiToken = "";
     let currentMatric = "";
     let activeChatThread = "";
     let toastTimer;
     let tesseractLoadPromise;
-    let adminApiToken = "";
-    localStorage.removeItem(CHAT_KEY);
 
     function loadData() {
-      return initialData();
-    }
-    function expireAdminSession() {
-      adminAuthenticated = false;
-      adminApiToken = "";
-      data = initialData();
-      showView("adminLoginView");
-      notify("Your administrator session expired. Sign in again to continue.");
-    }
-    async function refreshSharedElection(showErrors = false) {
-      try {
-        const headers = { "Cache-Control": "no-store" };
-        if (adminAuthenticated && adminApiToken) headers.Authorization = `Bearer ${adminApiToken}`;
-        const response = await fetch("/api/election", { headers });
-        if (response.status === 401 && adminAuthenticated) {
-          expireAdminSession();
-          return false;
-        }
-        if (!response.ok) throw new Error("Could not reach the shared election server.");
-        const shared = await response.json();
-        if (shared && Array.isArray(shared.positions) && Array.isArray(shared.candidates)) {
-          const alreadyVoted = data ? data.alreadyVoted : false;
-          data = { ...shared, adminPasswordHash: "", alreadyVoted };
-          render();
-          renderPublicQualificationLists();
-          if (document.getElementById("studentView").classList.contains("active")) renderBallot();
-          return true;
-        }
-        throw new Error("Election server returned invalid shared data.");
-      } catch (error) {
-        if (showErrors) notify(error.message);
-        return false;
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_BACKUP_KEY);
+      if (!saved) return initialData();
+      const parsed = JSON.parse(saved);
+      if (!parsed || !Array.isArray(parsed.positions) || !Array.isArray(parsed.candidates)
+        || !Array.isArray(parsed.ballots) || !Array.isArray(parsed.voters)) {
+        throw new Error("Saved election data is invalid. Reset the election after administrator sign-in.");
       }
+      const defaults = initialData();
+      return {
+        ...defaults,
+        ...parsed,
+        eligibleMatricNumbers: Array.isArray(parsed.eligibleMatricNumbers) ? parsed.eligibleMatricNumbers : [],
+        qualifiedStudents: Array.isArray(parsed.qualifiedStudents) ? parsed.qualifiedStudents : [],
+        disqualifiedStudents: Array.isArray(parsed.disqualifiedStudents) ? parsed.disqualifiedStudents : [],
+        electionDurationHours: Number.isFinite(parsed.electionDurationHours) ? parsed.electionDurationHours : 2,
+        electionEndsAt: typeof parsed.electionEndsAt === "string" ? parsed.electionEndsAt : "",
+        voteCounts: parsed.voteCounts && typeof parsed.voteCounts === "object" ? parsed.voteCounts : {}
+      };
     }
     function saveData() {
       const serialized = JSON.stringify(data);
       const saveState = document.getElementById("positionSaveState");
-      if (!adminApiToken) {
-        if (adminAuthenticated) {
-          notify("Your administrator session expired. Sign in again before saving changes.");
-          return false;
+      let previous;
+      try {
+        previous = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_BACKUP_KEY);
+        localStorage.setItem(STORAGE_KEY, serialized);
+        if (saveState) saveState.textContent = "Saved in this browser only.";
+        return true;
+      } catch (error) {
+        let restoreFailed = false;
+        if (previous) {
+          try { data = JSON.parse(previous); } catch { restoreFailed = true; }
         }
+        if (saveState) saveState.textContent = "Could not save in this browser.";
+        notify(restoreFailed
+          ? "Could not save election data or restore the previous saved copy. Reload before continuing."
+          : "Could not save election data. This browser's storage may be full or unavailable.");
         return false;
       }
-      if (saveState) saveState.textContent = "Saving shared election data…";
-      fetch("/api/election", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminApiToken}` },
-        body: serialized
-      }).then(response => {
-        if (response.status === 401) {
-          expireAdminSession();
-          return;
-        }
-        if (!response.ok) throw new Error("Could not save shared election data. Sign in again if your administrator session expired.");
-        if (saveState) saveState.textContent = "Saved and shared with every administrator.";
-      }).catch(error => notify(error.message));
-      return true;
     }
     function loadTesseract() {
       if (window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -768,35 +750,13 @@
       }
     }
     function saveChat(chat) {
-      localStorage.setItem(CHAT_KEY, JSON.stringify(chat));
-      const latest = chat[chat.length - 1];
-      if (latest) {
-        fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", ...(adminApiToken ? { "Authorization": `Bearer ${adminApiToken}` } : {}) },
-          body: JSON.stringify(latest)
-        }).then(response => {
-          if (!response.ok) throw new Error("Could not share the chat message.");
-        }).catch(error => notify(error.message));
-      }
-    }
-    async function refreshSharedChat() {
       try {
-        const headers = { "Cache-Control": "no-store" };
-        const threadId = chatIdentity().toUpperCase();
-        const url = adminAuthenticated && adminApiToken
-          ? "/api/chat"
-          : `/api/chat?threadId=${encodeURIComponent(threadId)}`;
-        if (adminAuthenticated && adminApiToken) headers.Authorization = `Bearer ${adminApiToken}`;
-        const response = await fetch(url, { headers });
-        if (!response.ok) return;
-        const sharedChat = await response.json();
-        if (Array.isArray(sharedChat)) {
-          localStorage.setItem(CHAT_KEY, JSON.stringify(sharedChat));
-          renderStudentChat();
-          if (adminAuthenticated) renderAdminChat();
-        }
-      } catch {}
+        localStorage.setItem(CHAT_KEY, JSON.stringify(chat));
+        return true;
+      } catch {
+        notify("Could not save this message in the browser's local storage.");
+        return false;
+      }
     }
     function chatIdentity() {
       const identity = document.getElementById("chatIdentity").value.trim();
@@ -808,7 +768,7 @@
       const messages = loadChat().filter(message => message.threadId === threadId);
       const host = document.getElementById("chatMessages");
       if (!messages.length) {
-        host.innerHTML = '<div class="chat-empty">Send a message if you cannot log in or access the ballot. An administrator can reply through the shared portal.</div>';
+        host.innerHTML = '<div class="chat-empty">Messages are saved only in this browser. An administrator using this same browser can reply.</div>';
         return;
       }
       host.innerHTML = messages.map(message => `
@@ -932,7 +892,8 @@
       host.querySelectorAll("[data-remove-matric]").forEach(button => button.addEventListener("click", () => {
         if (data.electionOpen || data.ballots.length) return notify("The voter roster cannot be changed while voting is open or after a ballot is recorded.");
         data.eligibleMatricNumbers = data.eligibleMatricNumbers.filter(matric => matric !== button.dataset.removeMatric);
-        saveData(); render(); notify("Student number removed from the roster.");
+        if (!saveData()) return;
+        render(); notify("Student number removed from the roster.");
       }));
     }
     function renderPositions() {
@@ -994,7 +955,8 @@
       list.querySelectorAll("[data-remove-candidate]").forEach(button => button.addEventListener("click", () => {
         if (data.electionOpen) return notify("Stop the election before changing candidates.");
         data.candidates = data.candidates.filter(candidate => candidate.id !== button.dataset.removeCandidate);
-        saveData(); render(); notify("Candidate removed.");
+        if (!saveData()) return;
+        render(); notify("Candidate removed.");
       }));
     }
     function renderQualificationLists() {
@@ -1013,7 +975,8 @@
       document.querySelectorAll("[data-remove-qualification]").forEach(button => button.addEventListener("click", () => {
         const key = button.dataset.removeQualification === "qualified" ? "qualifiedStudents" : "disqualifiedStudents";
         data[key] = data[key].filter(student => student.id !== button.dataset.qualificationId);
-        saveData(); render(); notify("Student removed from the public qualification list.");
+        if (!saveData()) return;
+        render(); notify("Student removed from the public qualification list.");
       }));
     }
     function qualificationCards(students, status) {
@@ -1134,7 +1097,7 @@
       if (remaining <= 0) {
         data.electionOpen = false;
         data.electionEndsAt = "";
-        saveData();
+        if (!saveData()) return;
         render();
         notify("Election time has ended. Voting is now closed.");
         return;
@@ -1194,16 +1157,14 @@
       return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
     }
     function updateAdminLogin() {
-      fetch("/api/admin/status").then(response => response.json()).then(status => {
-        const firstSetup = !status.configured;
-        document.getElementById("adminLoginTitle").textContent = firstSetup ? "Create shared administrator password" : "Administrator sign in";
-        document.getElementById("adminLoginDescription").textContent = firstSetup ? "Set the shared password for this election." : "Restricted access for election administrators.";
-        document.getElementById("adminLoginButton").textContent = firstSetup ? "Set password and continue" : "Sign in";
-        document.getElementById("adminPassword").autocomplete = firstSetup ? "new-password" : "current-password";
-        document.getElementById("adminLoginNote").textContent = firstSetup
-          ? "Use at least 10 characters. The password protects shared administrator access."
-          : "Use the shared administrator password to view and edit election data.";
-      }).catch(() => {});
+      const firstSetup = !data.adminPasswordHash;
+      document.getElementById("adminLoginTitle").textContent = firstSetup ? "Create administrator password" : "Administrator sign in";
+      document.getElementById("adminLoginDescription").textContent = firstSetup ? "Set a password for this browser's election data." : "Restricted access for this browser.";
+      document.getElementById("adminLoginButton").textContent = firstSetup ? "Set password and continue" : "Sign in";
+      document.getElementById("adminPassword").autocomplete = firstSetup ? "new-password" : "current-password";
+      document.getElementById("adminLoginNote").textContent = firstSetup
+        ? "Use at least 10 characters. This password is saved in this browser only."
+        : "This password and election data are saved only in this browser.";
     }
     function openAdminFeature(feature) {
       document.querySelector(".admin-menu").open = false;
@@ -1250,30 +1211,17 @@
       event.preventDefault();
       const matric = document.getElementById("matricInput").value.trim().toUpperCase();
       if (!matric) return notify("Enter your matriculation number.");
-      try {
-        const response = await fetch("/api/student/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ matric })
-        });
-        const result = await response.json();
-        if (!response.ok) return notify(result.error || "Could not verify this matriculation number.");
-        currentMatric = matric;
-        studentApiToken = result.token;
-        data.alreadyVoted = result.alreadyVoted;
-        document.getElementById("studentGreeting").textContent = `Signed in as ${currentMatric}`;
-        document.getElementById("chatIdentity").value = currentMatric;
-        await refreshSharedChat();
-        renderStudentChat();
-        renderBallot();
-        showView("studentView");
-      } catch {
-        notify("Could not reach the election server. Check your connection and try again.");
-      }
+      if (!data.eligibleMatricNumbers.includes(matric)) return notify("This matriculation number is not on this browser's approved roster.");
+      currentMatric = matric;
+      document.getElementById("studentGreeting").textContent = `Signed in as ${currentMatric}`;
+      document.getElementById("chatIdentity").value = currentMatric;
+      renderStudentChat();
+      renderBallot();
+      showView("studentView");
     });
     document.getElementById("ballotForm").addEventListener("submit", async event => {
       event.preventDefault();
-      if (!data.electionOpen || !currentMatric || !studentApiToken) return notify("Voting is not currently available.");
+      if (!data.electionOpen || !currentMatric) return notify("Voting is not currently available.");
       if (data.alreadyVoted || (data.voters || []).includes(currentMatric)) return notify("A ballot has already been submitted for this number.");
       const choices = data.positions.map(position => {
         const selected = document.querySelector(`input[name="position-${CSS.escape(position.id)}"]:checked`);
@@ -1281,21 +1229,16 @@
       });
       if (choices.some(choice => !choice)) return notify("Select one candidate for every position before submitting.");
       if (!window.confirm("Submit your ballot? Your selections cannot be changed after submission.")) return;
-      try {
-        const response = await fetch("/api/student/ballot", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${studentApiToken}` },
-          body: JSON.stringify({ choices })
-        });
-        const result = await response.json();
-        if (!response.ok) return notify(result.error || "Could not submit your ballot.");
-        data.alreadyVoted = true;
-        await refreshSharedElection();
-        renderBallot();
-        notify("Ballot submitted and securely recorded. Thank you for voting.");
-      } catch {
-        notify("Could not reach the election server. Your ballot was not confirmed; try again.");
+      data.ballots.push(...choices.map(choice => ({ ...choice, matric: currentMatric })));
+      data.voters.push(currentMatric);
+      if (!saveData()) {
+        data.ballots.splice(-choices.length);
+        data.voters.pop();
+        return;
       }
+      renderBallot();
+      render();
+      notify("Ballot saved in this browser only. It will not be included on another device.");
     });
     document.getElementById("adminEntry").addEventListener("click", () => {
       updateAdminLogin(); showView("adminLoginView");
@@ -1306,7 +1249,6 @@
     document.getElementById("chatLauncher").addEventListener("click", () => {
       document.getElementById("chatPanel").hidden = false;
       if (currentMatric) document.getElementById("chatIdentity").value = currentMatric;
-      refreshSharedChat();
       renderStudentChat();
       document.getElementById("chatStudentInput").focus();
     });
@@ -1321,7 +1263,7 @@
       const threadId = chatIdentity().toUpperCase();
       const chat = loadChat();
       chat.push({ id: newId(), threadId, sender: "student", text, createdAt: new Date().toISOString() });
-      saveChat(chat);
+      if (!saveChat(chat)) return;
       document.getElementById("chatStudentInput").value = "";
       renderStudentChat();
       if (adminAuthenticated) renderAdminChat();
@@ -1334,7 +1276,7 @@
       if (!text) return notify("Enter a reply.");
       const chat = loadChat();
       chat.push({ id: newId(), threadId: activeChatThread, sender: "admin", text, createdAt: new Date().toISOString() });
-      saveChat(chat);
+      if (!saveChat(chat)) return;
       input.value = "";
       renderAdminChat();
       renderStudentChat();
@@ -1343,39 +1285,27 @@
       event.preventDefault();
       const password = document.getElementById("adminPassword").value;
       if (password.length < 10) return notify("Choose or enter a password with at least 10 characters.");
-      try {
-        const statusResponse = await fetch("/api/admin/status");
-        const status = await statusResponse.json();
-        const endpoint = status.configured ? "/api/admin/login" : "/api/admin/setup";
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password })
-        });
-        const result = await response.json();
-        if (!response.ok) return notify(result.error || "Administrator sign-in failed.");
-        adminApiToken = result.token;
-        adminAuthenticated = true;
-        if (!(await refreshSharedElection(true))) {
-          adminAuthenticated = false;
-          adminApiToken = "";
+      const hash = await hashPassword(password);
+      const firstSetup = !data.adminPasswordHash;
+      if (!data.adminPasswordHash) {
+        data.adminPasswordHash = hash;
+        if (!saveData()) {
+          data.adminPasswordHash = "";
           return;
         }
-        document.getElementById("adminPassword").value = "";
-        updateAdminLogin();
-        render();
-        showView("adminView");
-        notify(status.configured ? "Signed in. Shared election data loaded." : "Administrator password created and shared.");
-      } catch (error) {
-        notify(error.message || "Could not reach the shared administrator server.");
+      } else if (hash !== data.adminPasswordHash) {
+        return notify("Incorrect administrator password for this browser.");
       }
+      adminAuthenticated = true;
+      document.getElementById("adminPassword").value = "";
+      updateAdminLogin();
+      render();
+      showView("adminView");
+      notify(firstSetup ? "Administrator password created for this browser." : "Signed in. Your local election data is loaded.");
     });
     document.getElementById("adminLogout").addEventListener("click", () => {
       adminAuthenticated = false;
-      adminApiToken = "";
       showView("homeView");
-      refreshSharedElection();
-      refreshSharedChat();
     });
     document.getElementById("adminSidebarLogout").addEventListener("click", () => document.getElementById("adminLogout").click());
     document.getElementById("adminSidebarToggle").addEventListener("click", () => {
@@ -1416,7 +1346,8 @@
           id: newId(), name, positionId, photo,
           manifesto: document.getElementById("candidateManifesto").value.trim()
         });
-        saveData(); event.target.reset(); clearCandidatePhotoPreview(); render(); notify("Candidate added to the registry.");
+        if (!saveData()) return;
+        event.target.reset(); clearCandidatePhotoPreview(); render(); notify("Candidate added to the registry.");
       } catch (error) {
         notify(error.message);
       }
@@ -1433,7 +1364,7 @@
         const photo = file ? await readImage(file, 500, 12 * 1024 * 1024) : "";
         const key = status === "qualified" ? "qualifiedStudents" : "disqualifiedStudents";
         data[key].push({ id: newId(), name, note, photo });
-        saveData();
+        if (!saveData()) return;
         event.target.reset();
         render();
         notify(`${status === "qualified" ? "Qualified" : "Disqualified"} student added.`);
@@ -1473,7 +1404,8 @@
         return notify(`This roster allows up to 1,000 students. ${availableSlots} slot${availableSlots === 1 ? "" : "s"} remain; no numbers were added.`);
       }
       data.eligibleMatricNumbers.push(...additions);
-      saveData(); event.target.reset(); render();
+      if (!saveData()) return;
+      event.target.reset(); render();
       notify(additions.length ? `${additions.length} student number${additions.length === 1 ? "" : "s"} added to the roster.` : "All entered numbers are already on the roster.");
     });
     document.getElementById("eligibleRosterPhoto").addEventListener("change", () => {
@@ -1548,34 +1480,36 @@
       data.electionOpen = true;
       data.electionDurationHours = durationHours;
       data.electionEndsAt = new Date(Date.now() + durationHours * 60 * 60 * 1000).toISOString();
-      saveData(); render(); notify(`Election started. Voting will automatically close in ${durationHours} hours.`);
+      if (!saveData()) return;
+      render(); notify(`Election started. Voting will automatically close in ${durationHours} hours.`);
     });
     document.getElementById("stopElection").addEventListener("click", () => {
       if (!adminAuthenticated) return notify("Sign in as an administrator.");
       if (!data.electionOpen) return notify("The election is already stopped.");
       if (!window.confirm("Stop voting now? Students will no longer be able to submit ballots.")) return;
-      data.electionOpen = false; data.electionEndsAt = ""; saveData(); render(); notify("Election stopped.");
+      data.electionOpen = false; data.electionEndsAt = "";
+      if (!saveData()) return;
+      render(); notify("Election stopped.");
     });
     document.getElementById("resetDemo").addEventListener("click", () => {
-      if (!adminAuthenticated || !window.confirm("Permanently clear the shared election candidates, ballots, results and artwork?")) return;
-      const resetData = initialData();
-      fetch("/api/admin/reset", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminApiToken}` },
-        body: JSON.stringify({ initialData: resetData })
-      }).then(async response => {
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Could not reset the shared election.");
-        await refreshSharedElection(true);
-        render();
-        updateAdminLogin();
-        notify("Shared demo data reset.");
-      }).catch(error => notify(error.message));
+      if (!adminAuthenticated || !window.confirm("Permanently clear this browser's election candidates, ballots, results and artwork?")) return;
+      const passwordHash = data.adminPasswordHash;
+      const previousData = data;
+      data = { ...initialData(), adminPasswordHash: passwordHash };
+      if (!saveData()) {
+        data = previousData;
+        return;
+      }
+      render();
+      renderPublicQualificationLists();
+      updateAdminLogin();
+      notify("Election data in this browser was reset.");
     });
     document.getElementById("brandingUpload").addEventListener("change", async event => {
       try {
         data.brandingImage = await readImage(event.target.files[0], 1400);
-        saveData(); applyBranding(); notify("Department background image saved in this browser.");
+        if (!saveData()) return;
+        applyBranding(); notify("Department background image saved in this browser.");
       } catch (error) {
         notify(error.message);
       } finally {
@@ -1583,7 +1517,9 @@
       }
     });
     document.getElementById("removeBranding").addEventListener("click", () => {
-      data.brandingImage = ""; saveData(); applyBranding(); notify("Department background image removed.");
+      data.brandingImage = "";
+      if (!saveData()) return;
+      applyBranding(); notify("Department background image removed.");
     });
     document.getElementById("saveCandidateRegistry").addEventListener("click", () => {
       if (!adminAuthenticated) return notify("Sign in as an administrator.");
@@ -1601,19 +1537,14 @@
       const confirm = document.getElementById("confirmPassword").value;
       if (password.length < 10) return notify("Choose a password with at least 10 characters.");
       if (password !== confirm) return notify("The password entries do not match.");
-      try {
-        const response = await fetch("/api/admin/password", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminApiToken}` },
-          body: JSON.stringify({ password, confirm })
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Could not update the administrator password.");
-        event.target.reset();
-        notify("Shared administrator password updated. All administrators must use the new password.");
-      } catch (error) {
-        notify(error.message);
+      const previousHash = data.adminPasswordHash;
+      data.adminPasswordHash = await hashPassword(password);
+      if (!saveData()) {
+        data.adminPasswordHash = previousHash;
+        return;
       }
+      event.target.reset();
+      notify("Administrator password updated in this browser only.");
     });
     try {
       data = loadData();
@@ -1621,12 +1552,6 @@
       renderPublicQualificationLists();
       renderStudentChat();
       updateAdminLogin();
-      refreshSharedElection();
-      refreshSharedChat();
-      setInterval(() => {
-        refreshSharedElection();
-        refreshSharedChat();
-      }, 3000);
       setInterval(updateElectionCountdown, 1000);
     } catch (error) {
       document.getElementById("homeView").insertAdjacentHTML("afterbegin", `<div class="prototype-note" role="alert">${escapeHtml(error.message)}</div>`);
@@ -1635,6 +1560,17 @@
       if (event.key === CHAT_KEY) {
         renderStudentChat();
         if (adminAuthenticated) renderAdminChat();
+      }
+      if (event.key === STORAGE_KEY && event.newValue) {
+        try {
+          data = loadData();
+          render();
+          renderPublicQualificationLists();
+          if (currentMatric) renderBallot();
+          updateAdminLogin();
+        } catch (error) {
+          notify(error.message || "Could not load updated local election data.");
+        }
       }
     });
   </script>
