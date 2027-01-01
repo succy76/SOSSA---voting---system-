@@ -1492,19 +1492,25 @@
       render(); notify("Election stopped.");
     });
     document.getElementById("resetDemo").addEventListener("click", () => {
-      if (!adminAuthenticated || !window.confirm("Permanently clear this browser's election candidates, ballots, results and artwork?")) return;
-      const passwordHash = data.adminPasswordHash;
-      const previousData = data;
-      data = { ...initialData(), adminPasswordHash: passwordHash };
-      if (!saveData()) {
-        data = previousData;
-        return;
-      }
-      render();
-      renderPublicQualificationLists();
-      updateAdminLogin();
-      notify("Election data in this browser was reset.");
-    });
+  if (!adminAuthenticated) return notify("Sign in as an administrator.");
+
+  if (!window.confirm("This will erase old positions, student registrations, candidates, votes, results and artwork. Your administrator password will be preserved. Continue?")) return;
+
+  const passwordHash = data.adminPasswordHash;
+  const previousData = data;
+
+  data = { ...initialData(), adminPasswordHash: passwordHash };
+
+  if (!saveData()) {
+    data = previousData;
+    return;
+  }
+
+  render();
+  renderPublicQualificationLists();
+  updateAdminLogin();
+  notify("Election data reset successfully. Administrator password preserved.");
+});
     document.getElementById("brandingUpload").addEventListener("change", async event => {
       try {
         data.brandingImage = await readImage(event.target.files[0], 1400);
