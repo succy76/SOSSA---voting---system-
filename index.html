@@ -658,7 +658,7 @@
     ];
     const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
     const initialData = () => ({
-      positions: DEFAULT_POSITIONS.map(name => ({ id: newId(), name })),
+      positions: positions: [],=> ({ id: newId(), name })),
       candidates: [],
       eligibleMatricNumbers: [],
       qualifiedStudents: [],
